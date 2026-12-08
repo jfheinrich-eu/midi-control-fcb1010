@@ -103,6 +103,10 @@ otherwise report the established README layout and long release-note lines.
 - UI row order matches hardware orientation
 - Mapping consistency check: `FOOTSWITCH_NOTES_BY_ROW` (driver), `README.md` MIDI table, and `UnO2_Cubase_OBS_Setup.txt` are aligned after every mapping change
 
+### GENOME Standalone bank validation
+
+Open the setup in UnO2 Control Center and compile it without transferring it to the controller. For a separately authorized hardware test, monitor MIDI while switching from Bank 1 to 2. Bank entry, releases and pedal sweeps on Bank 2 should produce no scene messages. Press FS1 through FS10 and repeat FS10. Expect one channel-12 CC per press (20 through 29, then 29 again), each with value 127. After importing [Genome-MIDIMappings.tnm](../Genome-MIDIMappings.tnm) in a test instance, confirm Scenes A through J in GENOME Standalone. The XML uses opaque target IDs and omits the MIDI channel, so check scene identity in the app and channel 12 at the controller output. Return to Bank 1 and check the original footswitches, OBS record messages and pedal A volume. Pedal B should remain silent.
+
 ## Coding Guidelines
 
 - Keep all source and documentation in English.

@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project aims to follow Semanti
 
 ### Added
 
+- 2026-12-08: Added Bank 2 for GENOME Standalone Scenes A-J using CC20-29 on MIDI channel 12 and documented the [GENOME instance mapping export](Genome-MIDIMappings.tnm).
 - Mapped FCB1010 expression pedal A (CC 106) to the first Cubase output channel volume with scaled value takeover.
 - Added a release workflow that validates and publishes the Cubase MIDI Remote driver as a downloadable ZIP using Steinberg's vendor/device folder structure.
 - Added a manual release-tag input to retry packaging and uploading assets for an existing release.

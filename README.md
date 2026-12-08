@@ -117,6 +117,28 @@ Future enhancement path:
 - Registration helper functions for multiple variants are already present in the script.
 - If needed, this can be extended to expose separate Cubase device entries.
 
+## GENOME Standalone scenes (Bank 2)
+
+The controller starts on Bank 1. Use Bank Up to reach Bank 2. Both expression pedals are inactive there. Bank Down returns to Bank 1 and restores pedal A to output volume (CC106 on channel 10). Pedal B stays unassigned.
+
+1. In GENOME Standalone, enable the FCB1010 interface under **MIDI Devices**.
+2. Open **MIDI Mapping Center > Instance Mapping Management**. Choose **Export Mapping** and save the current instance map to a separate backup file.
+3. Choose **Import Mapping** and select [Genome-MIDIMappings.tnm](Genome-MIDIMappings.tnm) from the repository root.
+4. On Bank 2, press FS1 through FS10 and check the scene shown for each switch against the table.
+
+The export includes ten CC triggers and one Program Change mapping. Import applies to the current instance. Keep the backup because merge behavior and target portability across RIGs have not been tested.
+
+The controller sends project-specific CC numbers. Each press sends value 127 on MIDI channel 12, including repeated presses of the same switch. Release and bank entry send no scene command. Program Change is reserved for RIG selection.
+
+| Switch | FS1 | FS2 | FS3 | FS4 | FS5 | FS6 | FS7 | FS8 | FS9 | FS10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Scene | A | B | C | D | E | F | G | H | I | J |
+| CC | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 |
+
+[GENOME manual, MIDI mapping](https://wiki.two-notes.com/doku.php?id=genome%3Agenome_user_s_manual)
+
+[Standalone MIDI input setup](https://helpdesk.two-notes.com/portal/en/kb/articles/setting-up-your-midi-hardware-with-genome-standalone) · [GENOME manual, scene mapping](https://wiki.two-notes.com/doku.php?do=export_pdf&id=fr%3Agenome%3Agenome_user_s_manual#page=33)
+
 ## MIDI Configuration
 This script currently uses footswitches 1 to 9.
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<MIDIMappings revision="1">
+  <scope scopeId="9be8a1e4db1647eb9bf03b19cae4b9f1">
+    <mapping ownerId="bd75b3f1c81949929ee3b4c52795f0f7" targetType="Custom"
+             targetId="bd75b3f1c81949929ee3b4c52795f0f7" eventType="PC" mappingMode="ProgramChange"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bb8ca07" eventType="CC" eventNumber="20"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bb9ca07" eventType="CC" eventNumber="21"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbaca07" eventType="CC" eventNumber="22"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbbca07" eventType="CC" eventNumber="23"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbcca07" eventType="CC" eventNumber="24"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbdca07" eventType="CC" eventNumber="25"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbeca07" eventType="CC" eventNumber="26"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bbfca07" eventType="CC" eventNumber="27"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bb0ca07" eventType="CC" eventNumber="28"
+             mappingMode="Trigger"/>
+    <mapping ownerId="4d9e0c738a5142f6b1d70e6c85a3f912" targetType="Custom"
+             targetId="a14191fe756703a906c55e9f7bb1ca07" eventType="CC" eventNumber="29"
+             mappingMode="Trigger"/>
+  </scope>
+  <scope scopeId="7506eba2341541bdb87f5bd1945bb3e8"/>
+  <scope scopeId="c14bd32ce3a7404cac75869964bac312"/>
+</MIDIMappings>

@@ -1,7 +1,7 @@
 
 <h1 align="center">Behringer FCB1010 UnO2 - Cubase MIDI Remote Script</h1>
 
-<p align="center">
+<p align="center" style="background-color: #202020;">
 	<img src="docs/assets/project-logo.png" alt="Project logo" height="200">
 </p>
 
@@ -11,6 +11,8 @@
 
 ## Project Links
 
+- Project home: [MIDI Control FCB1010](https://jfheinrich-eu.github.io/midi-control-fcb1010/)
+- VS Code extension: [FCB1010 UnO2 Setup Syntax](https://marketplace.visualstudio.com/items?itemName=jfheinrich-eu.uno2-language-support)
 - License: [MIT](LICENSE)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)

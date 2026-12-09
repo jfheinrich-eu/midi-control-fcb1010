@@ -8,6 +8,9 @@ VSIX := $(EXTENSION_DIR)/uno2-language-support-0.1.0.vsix
 package:
 	cd $(EXTENSION_DIR) && npm_config_loglevel=error $(VSCE) package
 
+publish: package
+	$(VSCE) publish --packagePath $(VSIX)
+
 install-extension: package
 	$(VSCODE) --install-extension $(VSIX) --force
 

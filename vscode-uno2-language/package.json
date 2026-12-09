@@ -1,6 +1,7 @@
 {
 	"name": "uno2-language-support",
-	"displayName": "UnO2 Language Support",
+	"displayName": "FCB1010 UnO2 Setup Syntax",
+	"icon": "icon.png",
 	"description": "Syntax highlighting for UnO2 FCB1010 setup files.",
 	"version": "0.1.0",
 	"publisher": "jfheinrich-eu",

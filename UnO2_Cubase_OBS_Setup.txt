@@ -3,6 +3,7 @@
  * Editor: UnO2 Control Center v1.5.0
  *
  * Current purpose:
+ * - Bank 2 selects GENOME Standalone Scenes A-J. The assignments below describe Bank 1.
  * - Footswitch 1 controls Cubase recording by sending Note 36 on MIDI channel 10.
  * - Footswitch 2 starts playback by sending Note 38 on MIDI channel 10.
  * - Footswitch 3 stops playback by sending Note 40 on MIDI channel 10.
@@ -47,6 +48,16 @@ EFFECTS =
 
 TRIGGERS =
 {
+   GENOME_A
+   GENOME_B
+   GENOME_C
+   GENOME_D
+   GENOME_E
+   GENOME_F
+   GENOME_G
+   GENOME_H
+   GENOME_I
+   GENOME_J
 }
 
 /* Expression pedal A must send absolute CC 106, values 0-127, on CUBASE_MIDI_CHANNEL.
@@ -63,6 +74,7 @@ SWEEPS =
 BANKS =
 {
    bank 1 : CUBASE_RECORD | CUBASE_PLAY | CUBASE_STOP | CUBASE_CYCLE | CUBASE_TAP | CUBASE_REWIND | CUBASE_FORWARD | CUBASE_UNDO | CUBASE_CLICK | 
+   bank 2 : GENOME_A | GENOME_B | GENOME_C | GENOME_D | GENOME_E | GENOME_F | GENOME_G | GENOME_H | GENOME_I | GENOME_J
 }
 
 
@@ -70,6 +82,8 @@ BANKS =
 /* MIDI channel (10 = drums) */
 CHANNEL CUBASE_MIDI_CHANNEL = 10
 CHANNEL OBS_MIDI_CHANNEL = 11
+
+CHANNEL GENOME_MIDI_CHANNEL = 12
 
 /* Expression pedal A CC number (Cubase master output volume) */
 VAR $EXP_A_CC = 106
@@ -89,6 +103,20 @@ VAR $NOTE_FS7_FORWARD = 47
 VAR $NOTE_FS8_UNDO = 48
 VAR $NOTE_FS9_CLICK = 43
 VAR $NOTE_FS10_USER_FUNCTION = 52
+
+/* GENOME scene triggers send ON on press. OFF is reserved. */
+VAR $GENOME_ON = 127
+VAR $GENOME_OFF = 0
+VAR $GENOME_CC_SCENE_A = 20
+VAR $GENOME_CC_SCENE_B = 21
+VAR $GENOME_CC_SCENE_C = 22
+VAR $GENOME_CC_SCENE_D = 23
+VAR $GENOME_CC_SCENE_E = 24
+VAR $GENOME_CC_SCENE_F = 25
+VAR $GENOME_CC_SCENE_G = 26
+VAR $GENOME_CC_SCENE_H = 27
+VAR $GENOME_CC_SCENE_I = 28
+VAR $GENOME_CC_SCENE_J = 29
 
 /* Documentation-only note map for future expansion
  * FS1  -> Note $NOTE_FS1_RECORD -> Record
@@ -123,6 +151,53 @@ INIT_BANK bank 1 =
    $current_bank = 1
    Pedal 1 = master_volume
    Pedal 2 = nothing
+}
+
+INIT_BANK bank 2 =
+{
+   $current_bank = 2
+   Pedal 1 = nothing
+   Pedal 2 = nothing
+}
+
+TRIGGER_CLICK GENOME_A = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_A $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_B = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_B $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_C = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_C $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_D = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_D $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_E = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_E $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_F = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_F $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_G = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_G $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_H = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_H $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_I = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_I $GENOME_ON
+}
+
+TRIGGER_CLICK GENOME_J = {
+   SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_J $GENOME_ON
 }
 
 EFFECT_ON CUBASE_RECORD = {

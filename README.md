@@ -1,7 +1,7 @@
 
 <h1 align="center">Behringer FCB1010 UnO2 - Cubase MIDI Remote Script</h1>
 
-<p align="center">
+<p align="center" style="background-color: #202020;">
 	<img src="docs/assets/project-logo.png" alt="Project logo" height="200">
 </p>
 

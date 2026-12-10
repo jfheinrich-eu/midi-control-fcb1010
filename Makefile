@@ -14,7 +14,7 @@ publish: package
 install-extension: package
 	$(VSCODE) --install-extension $(VSIX) --force
 
-check: validate validate-json markdown-links validate-genome-pages
+check: validate validate-json markdown-links validate-genome-pages validate-release-policy
 
 validate: validate-driver validate-extension
 
@@ -42,3 +42,7 @@ extension-dev:
 
 clean:
 	rm -f $(VSIX)
+
+.PHONY: validate-release-policy
+validate-release-policy:
+	node scripts/validate-release-policy.js

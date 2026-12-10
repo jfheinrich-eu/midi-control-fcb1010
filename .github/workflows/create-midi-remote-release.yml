@@ -1,0 +1,100 @@
+name: Create MIDI Remote Release
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: midi-remote-driver-release
+  queue: max
+
+jobs:
+  package:
+    name: Plan and package the merged driver
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      existing: ${{ steps.plan.outputs.existing }}
+    steps:
+      # The PR head is never checked out. This is the already merged base commit.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the commit belongs to main
+        env:
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+
+      - name: Decide whether to release
+        id: plan
+        run: node scripts/release-policy.js
+
+      - name: Validate project
+        if: steps.plan.outputs.tag != '' && steps.plan.outputs.existing != 'true'
+        run: make check
+
+      - name: Package MIDI Remote driver
+        if: steps.plan.outputs.tag != '' && steps.plan.outputs.existing != 'true'
+        run: python3 scripts/package-midi-remote.py "$RUNNER_TEMP/midi-control-fcb1010.zip"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.plan.outputs.tag != '' && steps.plan.outputs.existing != 'true'
+        with:
+          name: midi-remote-release-package
+          path: ${{ runner.temp }}/midi-control-fcb1010.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish the opted-in driver release
+    needs: package
+    if: needs.package.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Verify an existing release rather than publishing twice
+        if: needs.package.outputs.existing == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.package.outputs.tag }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json isDraft,assets \
+            --jq '(.isDraft | not) and any(.assets[]; .name == "midi-control-fcb1010.zip")' |
+            grep -Fxq true || {
+              echo "::error::Existing driver tag has no complete published release. Inspect the release and recover it manually."
+              exit 1
+            }
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: needs.package.outputs.existing != 'true'
+        with:
+          name: midi-remote-release-package
+          path: midi-remote-artifact
+
+      - name: Create tag and release with ZIP
+        if: needs.package.outputs.existing != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.package.outputs.tag }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          test -s midi-remote-artifact/midi-control-fcb1010.zip
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$MERGE_SHA" --silent
+          gh release create --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title="$PR_TITLE" --generate-notes -- "$RELEASE_TAG" \
+            midi-remote-artifact/midi-control-fcb1010.zip

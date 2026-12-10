@@ -9,6 +9,13 @@ Describe what changed and why.
 - [ ] Documentation update
 - [ ] Refactor
 
+## Driver release
+
+Leave `skip-release` in place for normal PRs, including extension-only changes.
+To publish a driver release on merge to `main`, remove `skip-release`, choose
+exactly one of `major release`, `minor release`, or `patch release`, and set the
+PR title to the desired GitHub release name. Marketplace publishing is separate.
+
 ## Testing
 
 - [ ] Reloaded scripts in Cubase

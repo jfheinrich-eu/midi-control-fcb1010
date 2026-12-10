@@ -66,6 +66,14 @@
   color: "E16344"
   description: "OpenAPI"
 
+- name: "major release"
+  color: "0E8A16"
+  description: "Create new major release"
+
+- name: "minor release"
+  color: "FBCA04"
+  description: "Create new minor release"
+
 - name: "patch release"
   color: "D93F0B"
   description: "Create new patch release"

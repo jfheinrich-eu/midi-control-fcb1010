@@ -1,27 +1,40 @@
 name: PR Auto Label
 
 on:
-  pull_request:
-    types: [opened]
+  pull_request_target:
+    types: [opened, reopened, labeled, unlabeled]
+    branches: [main]
+
+permissions: {}
 
 jobs:
   label:
-    name: Add skip-release label
+    name: Apply default and validate release labels
     runs-on: ubuntu-latest
     permissions:
-      issues: write
+      pull-requests: write
     steps:
-      - name: Add skip-release label
+      # Only use base-repository workflow code and GitHub API metadata.
+      - name: Apply or validate release labels
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
-            try {
+            const { owner, repo } = context.repo;
+            const issueNumber = context.issue.number;
+            const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, {
+              owner, repo, issue_number: issueNumber
+            });
+            const releaseChoices = new Set([
+              'major release', 'minor release', 'patch release', 'skip-release'
+            ]);
+            const selected = labels.map(({ name }) => name.toLowerCase())
+              .filter((name) => releaseChoices.has(name));
+            if (selected.length > 1) {
+              core.setFailed('Keep exactly one release label: remove skip-release to opt in.');
+              return;
+            }
+            if (selected.length === 0 && ['opened', 'reopened'].includes(context.payload.action)) {
               await github.rest.issues.addLabels({
-                issue_number: context.issue.number,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                labels: ['skip-release']
+                owner, repo, issue_number: issueNumber, labels: ['skip-release']
               });
-            } catch (error) {
-              core.warning(`Could not add skip-release label: ${error.message}`);
             }

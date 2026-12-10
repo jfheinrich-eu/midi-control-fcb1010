@@ -22,6 +22,23 @@ var midiremote_api = require('midiremote_api_v1')
 var DECIMAL_RADIX = 10
 var MIDI_CHANNEL_DRUMS_ZERO_BASED = 9
 var TAP_TEMPO_MS_PER_MINUTE = 60000
+var GENOME_MIDI_CHANNEL_ZERO_BASED = 11
+var PAGE_SYNC_MIDI_CHANNEL_ZERO_BASED = 12
+
+var GENOME_SCENE = {
+	firstControlChange: 20,
+	letters: 'ABCDEFGHIJ',
+	activityMs: 180,
+	activeKey: 'genomePageActive',
+	litSwitchKey: 'genomeLitSwitch',
+	lampExpiryKey: 'genomeLampExpiry',
+	noLitSwitch: -1
+}
+
+var PAGE_SYNC = {
+	recordingControlChange: 80,
+	genomeControlChange: 81
+}
 
 var STATE_BOOLEAN_STRINGS = {
 	trueValue: '1',
@@ -114,6 +131,9 @@ var SURFACE_TEXT_LAYOUT = {
  * All interactive surface elements created by `createSurface`.
  * @typedef {object} SurfaceElements
  * @property {Array<object>} fsButtons            - All ten footswitch button surface values.
+ * @property {Array<object>} fsLabels             - Shared outer footswitch label fields.
+ * @property {Array<object>} pedalLabels          - Shared expression pedal label fields.
+ * @property {object}        tapLabel             - Shared inner label for Recording's Tap button.
  * @property {Array<object>} fsLamps              - All ten footswitch lamp surface values.
  * @property {object}        recordButton         - FS1 button surface value.
  * @property {object}        playButton           - FS2 button surface value.
@@ -178,7 +198,8 @@ var config = {
 		createdBy: 'JFHeinrich'
 	},
 	page: {
-		recording: 'Recording'
+		recording: 'Recording',
+		genome: 'Genome'
 	},
 	detection: {
 		portNames: [
@@ -404,10 +425,10 @@ function makeFootswitchLabel(localConfig, roleIndex) {
 
 /**
  * @param {MidiRemoteSurface} surface
- * @param {MappingPage} page
  * @param {SurfaceConfig} surfaceConfig
+ * @returns {Array<object>}
  */
-function createPedalLabels(surface, page, surfaceConfig) {
+function createPedalLabels(surface, surfaceConfig) {
 	var pedal1Label = surface.makeLabelField(
 		surfaceConfig.leftPedalX + SURFACE_TEXT_LAYOUT.pedalLabelXOffset,
 		surfaceConfig.pedalY + surfaceConfig.pedalHeight + SURFACE_TEXT_LAYOUT.pedalLabelYOffset,
@@ -420,37 +441,35 @@ function createPedalLabels(surface, page, surfaceConfig) {
 		SURFACE_TEXT_LAYOUT.pedalLabelWidth,
 		SURFACE_TEXT_LAYOUT.pedalLabelHeight
 	)
-	page.setLabelFieldText(pedal1Label, 'Master Vol')
-	page.setLabelFieldText(pedal2Label, 'Pedal 2')
+	return [pedal1Label, pedal2Label]
 }
 
 /**
  * @param {MidiRemoteSurface} surface
- * @param {MappingPage} page
  * @param {SurfaceConfig} surfaceConfig
  * @param {Array<{x: number, y: number}>} footswitchPositions
- * @param {DriverConfig} localConfig
+ * @returns {Array<object>}
  */
-function createFootswitchOuterLabels(surface, page, surfaceConfig, footswitchPositions, localConfig) {
+function createFootswitchOuterLabels(surface, surfaceConfig, footswitchPositions) {
+	var labels = []
 	for (var labelIndex = 0; labelIndex < footswitchPositions.length; ++labelIndex) {
 		var labelPos = footswitchPositions[labelIndex]
 		var labelWidth = surfaceConfig.footswitchLabelWidth
 		var labelHeight = surfaceConfig.footswitchLabelHeight
 		var labelX = labelPos.x - (labelWidth - surfaceConfig.footswitchHeight) / 2
 		var fsLabelY = labelPos.y + surfaceConfig.footswitchHeight + surfaceConfig.footswitchLabelYOffset
-		var fsLabel = surface.makeLabelField(labelX, fsLabelY, labelWidth, labelHeight)
-		page.setLabelFieldText(fsLabel, makeFootswitchLabel(localConfig, labelIndex))
+		labels.push(surface.makeLabelField(labelX, fsLabelY, labelWidth, labelHeight))
 	}
+	return labels
 }
 
 /**
  * @param {MidiRemoteSurface} surface
- * @param {MappingPage} page
  * @param {MidiRemotePort} midiInput
  * @param {DriverConfig} localConfig
  * @returns {SurfaceElements}
  */
-function createSurface(surface, page, midiInput, localConfig) {
+function createSurface(surface, midiInput, localConfig) {
 	var surfaceConfig = resolveSurfaceConfig(localConfig.surface)
 	var midiConfig = localConfig.midi
 
@@ -473,6 +492,7 @@ function createSurface(surface, page, midiInput, localConfig) {
 	var footswitchPositions = makeFootswitchPositions(surfaceConfig)
 	var footswitchButtons = []
 	var footswitchLamps = []
+	var tapLabel
 
 	for (var footswitchIndex = 0; footswitchIndex < footswitchPositions.length; ++footswitchIndex) {
 		var pos = footswitchPositions[footswitchIndex]
@@ -490,25 +510,24 @@ function createSurface(surface, page, midiInput, localConfig) {
 			.bindToNote(midiConfig.channelZeroBased, midiConfig.footswitchNotes[footswitchIndex])
 
 		if (footswitchIndex === FOOTSWITCH_INDEX.tap) {
-			var innerLabel = surface.makeLabelField(
+			tapLabel = surface.makeLabelField(
 				buttonX + SURFACE_TEXT_LAYOUT.tapLabelXOffset,
 				pos.y + SURFACE_TEXT_LAYOUT.tapLabelYOffset,
 				surfaceConfig.footswitchWidth - SURFACE_TEXT_LAYOUT.tapLabelWidthReduction,
 				SURFACE_TEXT_LAYOUT.tapLabelHeight
 			)
-			innerLabel.relateTo(button)
-			page.setLabelFieldText(innerLabel, 'TAP')
+			tapLabel.relateTo(button)
 		}
 
 		footswitchButtons.push(button)
 		footswitchLamps.push(lamp)
 	}
 
-	createPedalLabels(surface, page, surfaceConfig)
-	createFootswitchOuterLabels(surface, page, surfaceConfig, footswitchPositions, localConfig)
-
 	return {
 		fsButtons: footswitchButtons,
+		fsLabels: createFootswitchOuterLabels(surface, surfaceConfig, footswitchPositions),
+		pedalLabels: createPedalLabels(surface, surfaceConfig),
+		tapLabel: tapLabel,
 		fsLamps: footswitchLamps,
 		masterVolumeFader: masterVolumeFader,
 		recordButton: footswitchButtons[FOOTSWITCH_INDEX.record],
@@ -622,6 +641,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.playButton.mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		if (currValue < VALUE_STATE.pressThreshold) {
@@ -630,6 +650,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.stopButton.mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		if (currValue >= VALUE_STATE.pressThreshold) {
@@ -642,6 +663,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.fsButtons[FOOTSWITCH_INDEX.rewind].mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		ui.fsLamps[FOOTSWITCH_INDEX.rewind].mSurfaceValue.setProcessValue(
@@ -651,6 +673,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.fsButtons[FOOTSWITCH_INDEX.forward].mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		ui.fsLamps[FOOTSWITCH_INDEX.forward].mSurfaceValue.setProcessValue(
@@ -660,6 +683,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.fsButtons[FOOTSWITCH_INDEX.undo].mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		ui.fsLamps[FOOTSWITCH_INDEX.undo].mSurfaceValue.setProcessValue(
@@ -669,6 +693,7 @@ function createBindings(page, ui, localStateApi, localConfig) {
 	}
 
 	ui.fsButtons[FOOTSWITCH_INDEX.tap].mSurfaceValue.mOnProcessValueChange = function (activeDevice, currValue) {
+		if (!activeMappingRef) return
 		currValue = Number(currValue)
 		if (!activeDevice || isNaN(currValue)) return
 		ui.fsLamps[FOOTSWITCH_INDEX.tap].mSurfaceValue.setProcessValue(
@@ -692,6 +717,119 @@ function createBindings(page, ui, localStateApi, localConfig) {
 		}
 
 		localStateApi.setIntegerState(activeDevice, localConfig.state.lastTapMsKey, nowMs)
+	}
+}
+
+
+/**
+ * @param {MappingPage} recordingPage
+ * @param {MappingPage} genomePage
+ * @param {SurfaceElements} ui
+ * @param {DriverConfig} localConfig
+ */
+function assignPageLabels(recordingPage, genomePage, ui, localConfig) {
+	var pages = [recordingPage, genomePage]
+	for (var pageIndex = 0; pageIndex < pages.length; ++pageIndex) {
+		pages[pageIndex].setLabelFieldText(ui.pedalLabels[0], 'Master Vol')
+		pages[pageIndex].setLabelFieldText(ui.pedalLabels[1], 'Pedal 2')
+	}
+	recordingPage.setLabelFieldText(ui.tapLabel, 'TAP')
+	// The Recording TAP badge is not a scene icon.
+	genomePage.setLabelFieldText(ui.tapLabel, '')
+
+	for (var switchIndex = 0; switchIndex < ui.fsLabels.length; ++switchIndex) {
+		recordingPage.setLabelFieldText(ui.fsLabels[switchIndex], makeFootswitchLabel(localConfig, switchIndex))
+		var sceneLabel = 'FS' + String(switchIndex + 1) + ' Scene ' + GENOME_SCENE.letters.charAt(switchIndex)
+		genomePage.setLabelFieldText(ui.fsLabels[switchIndex], sceneLabel)
+	}
+}
+
+/**
+ * @param {MidiRemoteSurface} surface
+ * @param {MidiRemotePort} midiInput
+ * @param {MappingPage} fromPage
+ * @param {MappingPage} targetPage
+ * @param {string} controlName
+ * @param {number} controlChange
+ */
+function bindPageChange(surface, midiInput, fromPage, targetPage, controlName, controlChange) {
+	var pageSignal = surface.makeCustomValueVariable(controlName)
+	pageSignal.mMidiBinding
+		.setInputPort(midiInput)
+		.bindToControlChange(PAGE_SYNC_MIDI_CHANNEL_ZERO_BASED, controlChange)
+		.setTypeAbsolute()
+	fromPage.makeActionBinding(pageSignal, targetPage.mAction.mActivate).filterByValue(VALUE_STATE.on)
+}
+
+/**
+ * @param {MidiRemoteActiveDevice} activeDevice
+ * @param {SurfaceElements} ui
+ */
+function clearGenomeLamp(activeDevice, ui) {
+	var litSwitch = getIntegerState(activeDevice, GENOME_SCENE.litSwitchKey, GENOME_SCENE.noLitSwitch)
+	if (litSwitch >= 0 && litSwitch < ui.fsLamps.length) {
+		ui.fsLamps[litSwitch].mSurfaceValue.setProcessValue(activeDevice, VALUE_STATE.off)
+	}
+	setIntegerState(activeDevice, GENOME_SCENE.litSwitchKey, GENOME_SCENE.noLitSwitch)
+}
+
+/**
+ * @param {MidiRemoteSurface} surface
+ * @param {MidiRemotePort} midiInput
+ * @param {MappingPage} page
+ * @param {SurfaceElements} ui
+ */
+function bindGenomeSceneInputs(surface, midiInput, page, ui) {
+	page.mOnActivate = function (activeDevice) {
+		// Do not carry Recording transport lamps onto the Genome page.
+		for (var lampIndex = 0; lampIndex < ui.fsLamps.length; ++lampIndex) {
+			ui.fsLamps[lampIndex].mSurfaceValue.setProcessValue(activeDevice, VALUE_STATE.off)
+		}
+		setIntegerState(activeDevice, GENOME_SCENE.litSwitchKey, GENOME_SCENE.noLitSwitch)
+		setBooleanState(activeDevice, GENOME_SCENE.activeKey, true)
+	}
+
+	page.mOnDeactivate = function (activeDevice) {
+		setBooleanState(activeDevice, GENOME_SCENE.activeKey, false)
+		clearGenomeLamp(activeDevice, ui)
+	}
+
+	page.mOnIdle = function (activeDevice) {
+		var litSwitch = getIntegerState(activeDevice, GENOME_SCENE.litSwitchKey, GENOME_SCENE.noLitSwitch)
+		if (litSwitch === GENOME_SCENE.noLitSwitch) return
+		var expiresAt = getIntegerState(activeDevice, GENOME_SCENE.lampExpiryKey, VALUE_STATE.off)
+		if (Date.now() >= expiresAt) clearGenomeLamp(activeDevice, ui)
+	}
+
+	for (var sceneIndex = 0; sceneIndex < GENOME_SCENE.letters.length; ++sceneIndex) {
+		bindGenomeSceneInput(surface, midiInput, ui, sceneIndex)
+	}
+}
+
+/**
+ * @param {MidiRemoteSurface} surface
+ * @param {MidiRemotePort} midiInput
+ * @param {SurfaceElements} ui
+ * @param {number} sceneIndex
+ */
+function bindGenomeSceneInput(surface, midiInput, ui, sceneIndex) {
+	var sceneSignal = surface.makeCustomValueVariable('GenomeScene' + GENOME_SCENE.letters.charAt(sceneIndex))
+	sceneSignal.mMidiBinding
+		.setInputPort(midiInput)
+		.setIsConsuming(false)
+		.bindToControlChange(GENOME_MIDI_CHANNEL_ZERO_BASED, GENOME_SCENE.firstControlChange + sceneIndex)
+		.setTypeAbsolute()
+
+	sceneSignal.mOnProcessValueChange = function (activeDevice, value) {
+		if (!activeDevice || Number(value) !== VALUE_STATE.on) return
+		// Reset the internal value only; UnO2 emits no scene CC on release.
+		// Do not resend MIDI: the original event is routed separately to GENOME.
+		sceneSignal.setProcessValue(activeDevice, VALUE_STATE.off)
+		if (!getBooleanState(activeDevice, GENOME_SCENE.activeKey, false)) return
+		clearGenomeLamp(activeDevice, ui)
+		ui.fsLamps[sceneIndex].mSurfaceValue.setProcessValue(activeDevice, VALUE_STATE.on)
+		setIntegerState(activeDevice, GENOME_SCENE.litSwitchKey, sceneIndex)
+		setIntegerState(activeDevice, GENOME_SCENE.lampExpiryKey, Date.now() + GENOME_SCENE.activityMs)
 	}
 }
 
@@ -737,9 +875,14 @@ function registerDevice(localConfig) {
 	}
 
 	var surface = deviceDriver.mSurface
-	var page = deviceDriver.mMapping.makePage(localConfig.page.recording)
-	var surfaceElements = createSurface(surface, page, midiInput, localConfig)
-	createBindings(page, surfaceElements, stateApi, localConfig)
+	var recordingPage = deviceDriver.mMapping.makePage(localConfig.page.recording)
+	var genomePage = deviceDriver.mMapping.makePage(localConfig.page.genome)
+	var surfaceElements = createSurface(surface, midiInput, localConfig)
+	assignPageLabels(recordingPage, genomePage, surfaceElements, localConfig)
+	createBindings(recordingPage, surfaceElements, stateApi, localConfig)
+	bindGenomeSceneInputs(surface, midiInput, genomePage, surfaceElements)
+	bindPageChange(surface, midiInput, recordingPage, genomePage, 'SelectGenomePage', PAGE_SYNC.genomeControlChange)
+	bindPageChange(surface, midiInput, genomePage, recordingPage, 'SelectRecordingPage', PAGE_SYNC.recordingControlChange)
 }
 
 // Register the selected layout variant (change LAYOUT at the top of this file to switch).

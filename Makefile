@@ -1,4 +1,4 @@
-.PHONY: package install-extension check validate validate-driver validate-extension validate-json markdown-links validate-current-js extension-dev clean
+.PHONY: package install-extension check validate validate-driver validate-extension validate-json markdown-links validate-current-js validate-genome-pages extension-dev clean
 
 VSCODE ?= code
 VSCE ?= npx --yes @vscode/vsce
@@ -14,7 +14,7 @@ publish: package
 install-extension: package
 	$(VSCODE) --install-extension $(VSIX) --force
 
-check: validate validate-json markdown-links
+check: validate validate-json markdown-links validate-genome-pages
 
 validate: validate-driver validate-extension
 
@@ -29,6 +29,9 @@ validate-json:
 
 markdown-links:
 	node scripts/check-markdown-links.js
+
+validate-genome-pages:
+	node scripts/validate-genome-pages.js
 
 validate-current-js:
 	test -n "$(FILE)" || (echo "Usage: make validate-current-js FILE=path/to/file.js"; exit 1)

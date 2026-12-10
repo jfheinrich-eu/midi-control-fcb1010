@@ -120,6 +120,58 @@ Future enhancement path:
 - Registration helper functions for multiple variants are already present in the script.
 - If needed, this can be extended to expose separate Cubase device entries.
 
+## GENOME mapping page in Cubase
+
+Use the updated UnO2 setup and Cubase MIDI Remote script together. **Up** selects
+Bank 2 and the **Genome** mapping page. **Down** restores Bank 1 and **Recording**.
+The Genome page labels FS1–FS10 as scenes A–J. Its lamps indicate a received
+request, not confirmation that the plug-in changed scenes.
+
+### Why use a MIDI track
+
+The Genome page observes the messages for display. It does not bind the
+footswitches directly to a GENOME scene function in Cubase, forward their
+messages, or choose a plug-in instance. A MIDI track provides that route:
+its **Output Routing** identifies one specific GENOME insert. If several
+MIDI control tracks monitor the same input and route to different inserts,
+each can forward the same scene request. The MIDI channel alone does not
+choose an instance.
+
+### Configure one MIDI control track per GENOME insert
+
+1. Load GENOME as a VST3 audio insert on the target audio track. In that
+   GENOME instance, use the MIDI Mapping Center to map scenes A–J to
+   CC 20–29, you can use [Genome-MIDIMappings.tnm](./Genome-MIDIMappings.tnm) to import the mappings. Repeat for each instance you want to control. See the
+   [GENOME MIDI guide](https://wiki.two-notes.com/doku.php?id=genome%3Agenome_user_s_manual).
+2. Add a dedicated MIDI track for that insert. In its Inspector, set
+   **Input Routing** to the interface receiving the FCB1010. Set the input
+   channel filter to **12** if Cubase shows that setting.
+3. Set **Output Routing** to the GENOME MIDI input on the intended audio
+   track, not a generic MIDI port. For example, route **R Guitar L MIDI** to
+   the GENOME insert on **Rythm Guitar L**. Set the MIDI output channel to
+   **12**. See [Steinberg's MIDI channel and output guide](https://www.steinberg.help/r/cubase-elements/15.0/en/cubase_nuendo/topics/recording/recording_setting_the_midi_channel_and_output_t.html).
+4. Repeat for other target inserts, with a different output for each MIDI
+   track. Save the Cubase project to retain the routing.
+
+### Choose and use a target
+
+1. Turn **Monitor** off on the other dedicated MIDI control tracks, then
+   turn it on for the one that points to the desired GENOME insert. Selecting
+   a track by clicking its name is not enough. Leave audio-track monitoring
+   unchanged.
+2. Press **Up** on the FCB1010. Press **FS1–FS10** to select **A–J** on that
+   instance. Start with FS1 and check that the other instances stay unchanged.
+3. To address a different instance, switch **Monitor** from the old MIDI
+   control track to the new one. You can stay in Bank 2. Press **Down** when
+   you want to return to the Recording controls.
+
+Channel **12** carries scene requests (CC 20–29, value 127). Channel **13**
+carries page selection only (CC 80 / 127 for Recording, CC 81 / 127 for Genome;
+the other selector is reset to zero). The script's zero-based index 11 is
+MIDI channel 12 in Cubase. If Cubase is reloaded while the pedal is running,
+change banks and back to re-announce the bank. Release Record or Play before
+changing banks until the held-switch behavior has been verified on your device.
+
 ## GENOME Standalone scenes (Bank 2)
 
 The controller starts on Bank 1. Use Bank Up to reach Bank 2. Both expression pedals are inactive there. Bank Down returns to Bank 1 and restores pedal A to output volume (CC106 on channel 10). Pedal B stays unassigned.
@@ -131,7 +183,7 @@ The controller starts on Bank 1. Use Bank Up to reach Bank 2. Both expression pe
 
 The export includes ten CC triggers and one Program Change mapping. Import applies to the current instance. Keep the backup because merge behavior and target portability across RIGs have not been tested.
 
-The controller sends project-specific CC numbers. Each press sends value 127 on MIDI channel 12, including repeated presses of the same switch. Release and bank entry send no scene command. Program Change is reserved for RIG selection.
+The controller sends project-specific CC numbers. Each press sends value 127 on MIDI channel 12, including repeated presses of the same switch. Release and bank entry send no scene command. Bank entry sends separate page-selection messages on channel 13, which do not change Standalone scenes. Program Change is reserved for RIG selection.
 
 | Switch | FS1 | FS2 | FS3 | FS4 | FS5 | FS6 | FS7 | FS8 | FS9 | FS10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

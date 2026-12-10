@@ -84,11 +84,22 @@ CHANNEL CUBASE_MIDI_CHANNEL = 10
 CHANNEL OBS_MIDI_CHANNEL = 11
 
 CHANNEL GENOME_MIDI_CHANNEL = 12
+CHANNEL CUBASE_PAGE_CHANNEL = 13
 
 /* Expression pedal A CC number (Cubase master output volume) */
 VAR $EXP_A_CC = 106
 
 VAR $current_bank = 0
+
+/* Explicit page selection; these CCs do not address GENOME scenes. */
+VAR $PAGE_RECORDING_CC = 80
+VAR $PAGE_GENOME_CC = 81
+VAR $PAGE_ON = 127
+VAR $PAGE_OFF = 0
+
+/* Finish momentary transport actions before moving to the Genome page. */
+VAR $record_held = false
+VAR $play_held = false
 
 /* MIDI note/velocity constants to avoid hardcoded values in effect blocks */
 VAR $NOTE_ON_VELOCITY = 127
@@ -145,12 +156,14 @@ INIT_FCB =
    GotoBank bank 1
 }
 
-/* Optional per-bank init (track current bank if you need it for more advanced logic) */
+/* Bank selection also tells the Cubase MIDI Remote which page to show. */
 INIT_BANK bank 1 =
 {
    $current_bank = 1
    Pedal 1 = master_volume
    Pedal 2 = nothing
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_GENOME_CC $PAGE_OFF
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_RECORDING_CC $PAGE_ON
 }
 
 INIT_BANK bank 2 =
@@ -158,6 +171,19 @@ INIT_BANK bank 2 =
    $current_bank = 2
    Pedal 1 = nothing
    Pedal 2 = nothing
+
+   /* Send the release before changing the Cubase page, even if the pedal is held. */
+   if ($record_held) {
+      $record_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+      SendMidi OBS_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+   }
+   if ($play_held) {
+      $play_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS2_PLAY $NOTE_OFF_VELOCITY
+   }
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_RECORDING_CC $PAGE_OFF
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_GENOME_CC $PAGE_ON
 }
 
 TRIGGER_CLICK GENOME_A = {
@@ -201,24 +227,32 @@ TRIGGER_CLICK GENOME_J = {
 }
 
 EFFECT_ON CUBASE_RECORD = {
+   $record_held = true
    /* Footswitch press -> start Cubase recording */
    SendMidi CUBASE_MIDI_CHANNEL NoteOn $NOTE_FS1_RECORD $NOTE_ON_VELOCITY
    SendMidi OBS_MIDI_CHANNEL NoteOn $NOTE_FS1_RECORD $NOTE_ON_VELOCITY
 }
 
 EFFECT_OFF CUBASE_RECORD = {
-   /* Footswitch release -> stop Cubase recording in the MIDI Remote script */
-   SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
-   SendMidi OBS_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+   /* Ignore an already synthesized release after leaving the bank. */
+   if ($record_held) {
+      $record_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+      SendMidi OBS_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+   }
 }
 
 EFFECT_ON CUBASE_PLAY = {
+   $play_held = true
    /* Footswitch press -> start Cubase playback */
    SendMidi CUBASE_MIDI_CHANNEL NoteOn $NOTE_FS2_PLAY $NOTE_ON_VELOCITY
 }
 
 EFFECT_OFF CUBASE_PLAY = {
-   SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS2_PLAY $NOTE_OFF_VELOCITY
+   if ($play_held) {
+      $play_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS2_PLAY $NOTE_OFF_VELOCITY
+   }
 }
 
 EFFECT_ON CUBASE_STOP = {

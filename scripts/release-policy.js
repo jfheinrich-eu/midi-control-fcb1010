@@ -31,16 +31,40 @@ function versionParts(tag) {
 }
 
 /**
- * @param {{ action?: string, pull_request?: { merged?: boolean, base?: { ref?: string },
- *   labels?: { name: string }[] } }} event
+ * @typedef {{ state?: string, merged_at?: string | null, merge_commit_sha?: string,
+ *   base?: { ref?: string, repo?: { full_name?: string } },
+ *   labels?: { name: string }[], title?: string }} AssociatedPullRequest
+ */
+
+/**
+ * @param {{ ref?: string, after?: string, deleted?: boolean, forced?: boolean }} push
+ * @param {AssociatedPullRequest[][]} pages
+ * @param {{ sha: string, repository: string }} context
+ * @returns {AssociatedPullRequest | null}
+ */
+function findMergedPullRequest(push, pages, { sha, repository }) {
+    if (push.ref !== 'refs/heads/main' || push.after !== sha || push.deleted || push.forced) {
+        return null;
+    }
+    if (!Array.isArray(pages) || !pages.every(Array.isArray)) {
+        throw new Error('Unexpected shape of the associated pull requests response.');
+    }
+    const matching = pages.flat().filter((pullRequest) =>
+        pullRequest.state === 'closed' && Boolean(pullRequest.merged_at) &&
+        pullRequest.merge_commit_sha === sha && pullRequest.base?.ref === 'main' &&
+        pullRequest.base.repo?.full_name === repository
+    );
+    if (matching.length > 1) throw new Error('Ambiguous merged pull request for the pushed commit.');
+    return matching[0] ?? null;
+}
+
+/**
+ * @param {AssociatedPullRequest | null} pullRequest
  * @param {{ tags: string[], tagsAtMerge: string[] }} repository
  * @returns {{ tag: string, existing: boolean } | null}
  */
-function planRelease(event, { tags, tagsAtMerge }) {
-    const pullRequest = event.pull_request;
-    if (event.action !== 'closed' || pullRequest?.merged !== true || pullRequest.base?.ref !== 'main') {
-        return null;
-    }
+function planRelease(pullRequest, { tags, tagsAtMerge }) {
+    if (!pullRequest) return null;
 
     const names = new Set((pullRequest.labels ?? []).map(({ name }) => name.toLowerCase()));
     const selected = [...names].filter((name) => RELEASE_LABELS.has(name));
@@ -68,9 +92,14 @@ function readTags(args) {
 }
 
 if (require.main === module) {
-    const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    const push = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    const pages = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+    const pullRequest = findMergedPullRequest(push, pages, {
+        sha: process.env.GITHUB_SHA,
+        repository: process.env.GITHUB_REPOSITORY
+    });
     const tags = readTags([]);
-    const plan = planRelease(event, { tags, tagsAtMerge: readTags(['--points-at', 'HEAD']) });
+    const plan = planRelease(pullRequest, { tags, tagsAtMerge: readTags(['--points-at', 'HEAD']) });
     if (plan && !plan.existing) {
         try {
             execFileSync('git', ['merge-base', '--is-ancestor', latestDriverTag(tags), 'HEAD']);
@@ -79,11 +108,15 @@ if (require.main === module) {
         }
     }
     if (plan) {
-        appendFileSync(process.env.GITHUB_OUTPUT, `tag=${plan.tag}\nexisting=${plan.existing}\n`);
+        const title = pullRequest?.title;
+        if (typeof title !== 'string' || !title.trim() || /[\r\n]/.test(title)) {
+            throw new Error('Release requires a non-empty, single-line pull request title.');
+        }
+        appendFileSync(process.env.GITHUB_OUTPUT, `tag=${plan.tag}\nexisting=${plan.existing}\ntitle=${title}\n`);
         console.log(`Driver release plan: ${plan.tag} (existing: ${plan.existing})`);
     } else {
-        console.log('No driver release requested.');
+        console.log(pullRequest ? 'No driver release requested.' : 'No merged pull request matched the pushed commit.');
     }
 }
 
-module.exports = { planRelease };
+module.exports = { findMergedPullRequest, planRelease };

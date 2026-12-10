@@ -1,8 +1,7 @@
 name: Create MIDI Remote Release
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
     branches: [main]
 
 permissions: {}
@@ -13,32 +12,36 @@ concurrency:
 
 jobs:
   package:
-    name: Plan and package the merged driver
-    if: github.event.pull_request.merged == true
+    name: Plan and package the driver from main
+    if: github.ref == 'refs/heads/main' && !github.event.deleted && !github.event.forced
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       tag: ${{ steps.plan.outputs.tag }}
       existing: ${{ steps.plan.outputs.existing }}
+      title: ${{ steps.plan.outputs.title }}
     steps:
-      # The PR head is never checked out. This is the already merged base commit.
+      # Only the exact commit from the main push is checked out.
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verify the commit belongs to main
+      - name: Verify and look up the pushed commit
         env:
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            > "$RUNNER_TEMP/driver-release-pulls.json"
 
       - name: Decide whether to release
         id: plan
-        run: node scripts/release-policy.js
+        run: node scripts/release-policy.js "$RUNNER_TEMP/driver-release-pulls.json"
 
       - name: Validate project
         if: steps.plan.outputs.tag != '' && steps.plan.outputs.existing != 'true'
@@ -89,12 +92,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.package.outputs.tag }}
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          RELEASE_SHA: ${{ github.sha }}
+          PR_TITLE: ${{ needs.package.outputs.title }}
         run: |
           test -s midi-remote-artifact/midi-control-fcb1010.zip
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$MERGE_SHA" --silent
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$RELEASE_SHA" --silent
           gh release create --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title="$PR_TITLE" --generate-notes -- "$RELEASE_TAG" \
             midi-remote-artifact/midi-control-fcb1010.zip

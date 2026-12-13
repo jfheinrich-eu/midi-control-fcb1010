@@ -1,30 +1,21 @@
 /*
- * FCB1010 (UnO2 v1.4) – Cubase OBS Setup
+ * FCB1010 (UnO2 v1.4) – Cubase / GENOME / Mobius / OBS Setup
  * Editor: UnO2 Control Center v1.5.0
- *
- * Current purpose:
- * - Bank 2 selects GENOME Standalone Scenes A-J. The assignments below describe Bank 1.
- * - Footswitch 1 controls Cubase recording by sending Note 36 on MIDI channel 10.
- * - Footswitch 2 starts playback by sending Note 38 on MIDI channel 10.
- * - Footswitch 3 stops playback by sending Note 40 on MIDI channel 10.
- * - Footswitch 4 controls Cycle by sending Note 41 on MIDI channel 10.
- * - Footswitch 5 controls Tap Tempo by sending Note 50 on MIDI channel 10.
- * - Footswitch 6 controls Rewind by sending Note 45 on MIDI channel 10.
- * - Footswitch 7 controls Forward by sending Note 47 on MIDI channel 10.
- * - Footswitch 8 controls Undo by sending Note 48 on MIDI channel 10.
- * - Footswitch 9 controls Click by sending Note 43 on MIDI channel 10.
- * - Expression pedal A controls the first Cubase output channel volume with CC 106 on MIDI channel 10.
- * - Expression pedal B is currently unassigned.
- * - Press sends Note On with value 127.
- * - Release sends Note Off with value 0.
- *
- * Design goal:
- * - Keep the setup simple and musician-friendly.
- * - Keep one dedicated Cubase bank with clear transport navigation.
- *
- * Suggested future Cubase note layout on channel 10:
- * FS1=36, FS2=38, FS3=40, FS4=41, FS5=50,
- * FS6=45, FS7=47, FS8=48, FS9=43, FS10=52.
+ * Bank 1: Cubase transport (CH 10); FS1 also sends OBS Note 36 (CH 11).
+ * FS1-9: Record, Play, Stop, Cycle, Tap, Rewind, Forward, Undo, Click.
+ * FS10 unassigned. Pedal A: Cubase output volume CC 106; B unassigned.
+ * Bank 2: GENOME scenes A-J (CH 12, CC 20-29, press 127 only).
+ * Bank 3: Mobius (CH 14, CC 50-59): Record, Overdub, Multiply, Mute,
+ * Undo, Reverse, Half Speed, Previous Track, Next Track, Reset.
+ * Bank 4: OBS (CH 11, Notes 36-45): Record, Pause Record, Stream,
+ * Mic Mute, Guitar Mute, Scene 1-5.
+ * Mobius and OBS use momentary triggers; press 127, release 0.
+ * OBS receiver must act on NoteOn only; application owns toggle state.
+ * OBS mute requires separate audio sources; scene assignments are external.
+ * Pedals A/B unassigned in banks 2-4. Startup selects bank 1.
+ * Cubase page selection uses CH 13; banks 2-4 select the GENOME page.
+ * Release each Mobius/OBS footswitch before changing banks.
+ * Normal release messages are explicit; cross-bank release recovery is not implemented.
  */
 
 PRESETS =
@@ -44,6 +35,12 @@ EFFECTS =
    CUBASE_FORWARD
    CUBASE_UNDO
    CUBASE_TAP
+   
+   OBS_RECORD
+   OBS_PAUSE_RECORD
+   OBS_STREAM
+   OBS_MIC_MUTE
+   OBS_GUITAR_MUTE
 }
 
 TRIGGERS =
@@ -58,6 +55,24 @@ TRIGGERS =
    GENOME_H
    GENOME_I
    GENOME_J
+
+   MOBIUS_RECORD
+   MOBIUS_OVERDUB
+   MOBIUS_MULTIPLY
+   MOBIUS_MUTE
+   MOBIUS_UNDO
+   MOBIUS_REVERSE
+   MOBIUS_HALF_SPEED
+   MOBIUS_PREVIOUS_TRACK
+   MOBIUS_NEXT_TRACK
+   MOBIUS_RESET
+
+   OBS_SCENE_1
+   OBS_SCENE_2
+   OBS_SCENE_3
+   OBS_SCENE_4
+   OBS_SCENE_5
+
 }
 
 /* Expression pedal A must send absolute CC 106, values 0-127, on CUBASE_MIDI_CHANNEL.
@@ -73,18 +88,22 @@ SWEEPS =
 /* bank N : Switch 1 | Switch 2 | ... | Switch 10 */
 BANKS =
 {
-   bank 1 : CUBASE_RECORD | CUBASE_PLAY | CUBASE_STOP | CUBASE_CYCLE | CUBASE_TAP | CUBASE_REWIND | CUBASE_FORWARD | CUBASE_UNDO | CUBASE_CLICK | 
-   bank 2 : GENOME_A | GENOME_B | GENOME_C | GENOME_D | GENOME_E | GENOME_F | GENOME_G | GENOME_H | GENOME_I | GENOME_J
+   bank 1 : CUBASE_RECORD | CUBASE_PLAY      | CUBASE_STOP     | CUBASE_CYCLE | CUBASE_TAP      | CUBASE_REWIND  | CUBASE_FORWARD    | CUBASE_UNDO           | CUBASE_CLICK      |             
+   bank 2 : GENOME_A      | GENOME_B         | GENOME_C        | GENOME_D     | GENOME_E        | GENOME_F       | GENOME_G          | GENOME_H              | GENOME_I          | GENOME_J    
+   bank 3 : MOBIUS_RECORD | MOBIUS_OVERDUB   | MOBIUS_MULTIPLY | MOBIUS_MUTE  | MOBIUS_UNDO     | MOBIUS_REVERSE | MOBIUS_HALF_SPEED | MOBIUS_PREVIOUS_TRACK | MOBIUS_NEXT_TRACK | MOBIUS_RESET
+   bank 4 : OBS_RECORD    | OBS_PAUSE_RECORD | OBS_STREAM      | OBS_MIC_MUTE | OBS_GUITAR_MUTE | OBS_SCENE_1    | OBS_SCENE_2       | OBS_SCENE_3           | OBS_SCENE_4       | OBS_SCENE_5 
 }
 
 
 /* -------------------- GLOBALS -------------------- */
-/* MIDI channel (10 = drums) */
+/* Dedicated MIDI channels for application routing. */
 CHANNEL CUBASE_MIDI_CHANNEL = 10
 CHANNEL OBS_MIDI_CHANNEL = 11
 
 CHANNEL GENOME_MIDI_CHANNEL = 12
 CHANNEL CUBASE_PAGE_CHANNEL = 13
+
+CHANNEL MOBIUS_MIDI_CHANNEL = 14
 
 /* Expression pedal A CC number (Cubase master output volume) */
 VAR $EXP_A_CC = 106
@@ -128,6 +147,32 @@ VAR $GENOME_CC_SCENE_G = 26
 VAR $GENOME_CC_SCENE_H = 27
 VAR $GENOME_CC_SCENE_I = 28
 VAR $GENOME_CC_SCENE_J = 29
+
+/* Mobius momentary CC triggers. */
+VAR $MOBIUS_ON = 127
+VAR $MOBIUS_OFF = 0
+VAR $MOBIUS_CC_RECORD = 50
+VAR $MOBIUS_CC_OVERDUB = 51
+VAR $MOBIUS_CC_MULTIPLY = 52
+VAR $MOBIUS_CC_MUTE = 53
+VAR $MOBIUS_CC_UNDO = 54
+VAR $MOBIUS_CC_REVERSE = 55
+VAR $MOBIUS_CC_HALF_SPEED = 56
+VAR $MOBIUS_CC_PREVIOUS_LOOP = 57
+VAR $MOBIUS_CC_NEXT_LOOP = 58
+VAR $MOBIUS_CC_RESET = 59
+
+/* OBS momentary note triggers. Note 36 is shared with bank 1 FS1. */
+VAR $OBS_NOTE_RECORD = 36
+VAR $OBS_NOTE_PAUSE_RECORD = 37
+VAR $OBS_NOTE_STREAM = 38
+VAR $OBS_NOTE_MIC_MUTE = 39
+VAR $OBS_NOTE_GUITAR_MUTE = 40
+VAR $OBS_NOTE_SCENE_1 = 41
+VAR $OBS_NOTE_SCENE_2 = 42
+VAR $OBS_NOTE_SCENE_3 = 43
+VAR $OBS_NOTE_SCENE_4 = 44
+VAR $OBS_NOTE_SCENE_5 = 45
 
 /* Documentation-only note map for future expansion
  * FS1  -> Note $NOTE_FS1_RECORD -> Record
@@ -186,6 +231,46 @@ INIT_BANK bank 2 =
    SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_GENOME_CC $PAGE_ON
 }
 
+INIT_BANK bank 3 =
+{
+   $current_bank = 3
+   Pedal 1 = nothing
+   Pedal 2 = nothing
+
+   /* Send the release before changing the Cubase page, even if the pedal is held. */
+   if ($record_held) {
+      $record_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+      SendMidi OBS_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+   }
+   if ($play_held) {
+      $play_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS2_PLAY $NOTE_OFF_VELOCITY
+   }
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_RECORDING_CC $PAGE_OFF
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_GENOME_CC $PAGE_ON
+}
+
+INIT_BANK bank 4 =
+{
+   $current_bank = 4
+   Pedal 1 = nothing
+   Pedal 2 = nothing
+
+   /* Send the release before changing the Cubase page, even if the pedal is held. */
+   if ($record_held) {
+      $record_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+      SendMidi OBS_MIDI_CHANNEL NoteOff $NOTE_FS1_RECORD $NOTE_OFF_VELOCITY
+   }
+   if ($play_held) {
+      $play_held = false
+      SendMidi CUBASE_MIDI_CHANNEL NoteOff $NOTE_FS2_PLAY $NOTE_OFF_VELOCITY
+   }
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_RECORDING_CC $PAGE_OFF
+   SendMidi CUBASE_PAGE_CHANNEL CtrlChange $PAGE_GENOME_CC $PAGE_ON
+}
+
 TRIGGER_CLICK GENOME_A = {
    SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_A $GENOME_ON
 }
@@ -224,6 +309,146 @@ TRIGGER_CLICK GENOME_I = {
 
 TRIGGER_CLICK GENOME_J = {
    SendMidi GENOME_MIDI_CHANNEL CtrlChange $GENOME_CC_SCENE_J $GENOME_ON
+}
+
+TRIGGER_CLICK MOBIUS_RECORD = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_RECORD $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_RECORD = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_RECORD $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_OVERDUB = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_OVERDUB $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_OVERDUB = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_OVERDUB $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_MULTIPLY = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_MULTIPLY $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_MULTIPLY = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_MULTIPLY $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_MUTE = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_MUTE $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_MUTE = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_MUTE $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_UNDO = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_UNDO $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_UNDO = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_UNDO $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_REVERSE = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_REVERSE $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_REVERSE = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_REVERSE $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_HALF_SPEED = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_HALF_SPEED $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_HALF_SPEED = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_HALF_SPEED $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_PREVIOUS_TRACK = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_PREVIOUS_LOOP $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_PREVIOUS_TRACK = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_PREVIOUS_LOOP $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_NEXT_TRACK = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_NEXT_LOOP $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_NEXT_TRACK = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_NEXT_LOOP $MOBIUS_OFF
+}
+
+TRIGGER_CLICK MOBIUS_RESET = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_RESET $MOBIUS_ON
+}
+TRIGGER_RELEASE MOBIUS_RESET = {
+   SendMidi MOBIUS_MIDI_CHANNEL CtrlChange $MOBIUS_CC_RESET $MOBIUS_OFF
+}
+
+EFFECT_ON OBS_RECORD = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_RECORD $NOTE_ON_VELOCITY
+}
+EFFECT_OFF OBS_RECORD = {
+   SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_RECORD $NOTE_OFF_VELOCITY
+}
+
+EFFECT_ON OBS_PAUSE_RECORD = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_PAUSE_RECORD $NOTE_ON_VELOCITY
+}
+EFFECT_OFF OBS_PAUSE_RECORD = {
+   SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_PAUSE_RECORD $NOTE_OFF_VELOCITY
+}
+
+EFFECT_ON OBS_STREAM = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_STREAM $NOTE_ON_VELOCITY
+}
+EFFECT_OFF OBS_STREAM = {
+   SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_STREAM $NOTE_OFF_VELOCITY
+}
+
+EFFECT_ON OBS_MIC_MUTE = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_MIC_MUTE $NOTE_ON_VELOCITY
+}
+EFFECT_OFF OBS_MIC_MUTE = {
+   SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_MIC_MUTE $NOTE_OFF_VELOCITY
+}
+
+EFFECT_ON OBS_GUITAR_MUTE = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_GUITAR_MUTE $NOTE_ON_VELOCITY
+}
+EFFECT_OFF OBS_GUITAR_MUTE = {
+   SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_GUITAR_MUTE $NOTE_OFF_VELOCITY
+}
+
+TRIGGER_CLICK OBS_SCENE_1 = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_SCENE_1 $NOTE_ON_VELOCITY
+}
+TRIGGER_RELEASE OBS_SCENE_1 = {
+   /* SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_SCENE_1 $NOTE_OFF_VELOCITY */
+}
+
+TRIGGER_CLICK OBS_SCENE_2 = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_SCENE_2 $NOTE_ON_VELOCITY
+}
+TRIGGER_RELEASE OBS_SCENE_2 = {
+   /* SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_SCENE_2 $NOTE_OFF_VELOCITY */
+}
+
+TRIGGER_CLICK OBS_SCENE_3 = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_SCENE_3 $NOTE_ON_VELOCITY
+}
+TRIGGER_RELEASE OBS_SCENE_3 = {
+   /* SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_SCENE_3 $NOTE_OFF_VELOCITY */
+}
+
+TRIGGER_CLICK OBS_SCENE_4 = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_SCENE_4 $NOTE_ON_VELOCITY
+}
+TRIGGER_RELEASE OBS_SCENE_4 = {
+   /* SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_SCENE_4 $NOTE_OFF_VELOCITY */
+}
+
+TRIGGER_CLICK OBS_SCENE_5 = {
+   SendMidi OBS_MIDI_CHANNEL NoteOn $OBS_NOTE_SCENE_5 $NOTE_ON_VELOCITY
+}
+TRIGGER_RELEASE OBS_SCENE_5 = {
+   /* SendMidi OBS_MIDI_CHANNEL NoteOff $OBS_NOTE_SCENE_5 $NOTE_OFF_VELOCITY */
 }
 
 EFFECT_ON CUBASE_RECORD = {

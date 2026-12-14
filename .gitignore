@@ -29,3 +29,21 @@ node_modules/
 # Python (optional tooling)
 __pycache__/
 *.pyc
+
+# Mobius machine-specific configuration
+/config/mobius/**/devices.xml
+/config/mobius/**/scripts.xml
+
+# Mobius runtime files
+/config/mobius/**/tracelog.txt
+/config/mobius/**/*.log
+
+# Mobius installation resources
+/config/mobius/**/help.xml
+/config/mobius/**/static.xml
+/config/mobius/**/symbols.xml
+/config/mobius/**/test/
+
+# Mobius backups and audio recordings
+/config/mobius/**/*.zip
+/config/mobius/**/*.wav

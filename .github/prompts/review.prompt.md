@@ -88,6 +88,14 @@ This prompt must produce two outputs:
 
 ---
 
+## Security checks (issue #29)
+
+Review the Cubase script, setup tooling and workflows. Distinguish external tools from code maintained here. Record evidence for repository protections, dependency and secret scanning, and distribution integrity where accessible.
+
+- Verify MIDI port, channel, type and value filtering. Check that unexpected, repeated or out-of-order events cannot trigger unintended recording or transport actions.
+- Where files or settings are parsed, check input limits, regex runtime, explicit property allowlists and protection against prototype pollution. Verify safe state after rejection.
+- Check workflow permissions, isolation of untrusted changes from secrets and publishing, external action SHA pins, dependency provenance, and artifact verification within scope. Record evidence and unavailable checks separately. Never include secret values or sensitive reproduction details in reports. Follow SECURITY.md for private disclosure.
+
 ## Reporting Format
 
 Group findings by severity:

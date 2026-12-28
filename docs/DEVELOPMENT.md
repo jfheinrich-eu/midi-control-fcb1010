@@ -145,3 +145,7 @@ Checklist:
 
 - Every label referenced in workflow logic is defined in `.github/labels.yml`.
 - Workflow trigger and permission updates are reflected in documentation entries under `docs/`.
+
+## Security review update (2026-12-28)
+
+Updated `.github/prompts/review.prompt.md` and `.github/prompts/review-lite.prompt.md` for issue #29. Both prompts cover MIDI event handling, configuration parsing, workflow permissions and private reporting. This guide records the change. Validation covered prompt structure, required checks and whitespace. Runtime behavior is unchanged.

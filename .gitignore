@@ -47,3 +47,4 @@ __pycache__/
 # Mobius backups and audio recordings
 /config/mobius/**/*.zip
 /config/mobius/**/*.wav
+LiveSetup.inventory.json

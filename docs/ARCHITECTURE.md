@@ -51,3 +51,40 @@ FS3 stop handling intentionally uses a reinforced path:
 This redundancy is deliberate to keep stop behavior predictable in live transport scenarios.
 
 Defensive checks are used before processing runtime values to avoid invalid input propagation.
+
+## Element MIDI routing
+
+```mermaid
+flowchart LR
+    FCB["FCB1010 UnO2"]
+    KA6["Komplete Audio 6 MIDI"]
+    LC["Element Legacy Controllers"]
+    CM["ControllerMap"]
+    TF["TempoFlow"]
+    AFP["Audio File Player"]
+
+    FCB -->|"MIDI CH 15"| KA6
+    KA6 --> LC
+    LC --> CM
+    CM -->|"CC 22"| TF
+    CM -->|"CC 23, 27, 28, 30"| AFP
+```
+
+The [five verified Bank 5 functions](ELEMENT.md) require no additional MIDI
+bridge or Element source changes.
+
+### Static source review
+
+Verified against the local Kushview Element commit `c31b92b7`. Line numbers
+refer to the Element repository.
+
+- `src/services/mappingservice.cpp:321-332` adds a handler after capture.
+  On success it appends a `ControllerMap` to the session with the map version,
+  controller UUID, control UUID, node UUID and parameter index.
+- `src/services/deviceservice.cpp:149-179` implements `DeviceService::refresh()`.
+  It clears the mapping engine, registers session inputs, resolves the node,
+  controller and control by UUID for each map, then calls `addHandler` with
+  the control, node and parameter index before starting mapping again.
+
+This explains how Element rebuilds handlers. Persistence across a restart
+still needs a practical test (E3.6).

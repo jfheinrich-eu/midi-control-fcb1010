@@ -1,21 +1,24 @@
 /*
- * FCB1010 (UnO2 v1.4) – Cubase / GENOME / Mobius / OBS Setup
+ * FCB1010 (UnO2 v1.4) – Cubase / GENOME / Mobius / OBS / Element Setup
  * Editor: UnO2 Control Center v1.5.0
  * Bank 1: Cubase transport (CH 10); FS1 also sends OBS Note 36 (CH 11).
  * FS1-9: Record, Play, Stop, Cycle, Tap, Rewind, Forward, Undo, Click.
  * FS10 unassigned. Pedal A: Cubase output volume CC 106; B unassigned.
  * Bank 2: GENOME scenes A-J (CH 12, CC 20-29, press 127 only).
- * Bank 3: Mobius (CH 14, CC 50-59): Record, Overdub, Multiply, Mute,
- * Undo, Reverse, Half Speed, Previous Track, Next Track, Reset.
- * Bank 4: OBS (CH 11, Notes 36-45): Record, Pause Record, Stream,
- * Mic Mute, Guitar Mute, Scene 1-5.
- * Mobius and OBS use momentary triggers; press 127, release 0.
- * OBS receiver must act on NoteOn only; application owns toggle state.
+ * Bank 3: Mobius (CH 14, CC 50-59): Record, Overdub, Undo, Mute, Reset,
+ * Previous Loop, Next Loop, Previous Track, Next Track, Global Reset.
+ * Mobius TRIGGERS send 127 on press and 0 on release. Release before
+ * changing banks; there is no cross-bank release recovery for Mobius.
+ * Pedal A: Element master volume (CH 15, CC 99).
+ * Bank 4: OBS (CH 11). FS1-5 EFFECTS: Record, Pause Record, Stream,
+ * Mic Mute, Guitar Mute (notes 36-40, NoteOn on enable, NoteOff on disable).
+ * FS6-10 scene TRIGGERS send NoteOn 41-45 on press only.
  * OBS mute requires separate audio sources; scene assignments are external.
- * Pedals A/B unassigned in banks 2-4. Startup selects bank 1.
- * Cubase page selection uses CH 13; banks 2-4 select the GENOME page.
- * Release each Mobius/OBS footswitch before changing banks.
- * Normal release messages are explicit; cross-bank release recovery is not implemented.
+ * Bank 5: Element Legacy Controllers (CH 15). FS3/4/8/9 EFFECTS send
+ * CC 22/23/27/28 (127 on enable, 0 on disable). See docs/ELEMENT.md.
+ * Pedal A: Audio File Player volume (CC 30). Inactive in banks 2 and 4.
+ * Pedal B is unassigned throughout. Startup selects bank 1.
+ * Cubase page selection (CH 13): bank 1 Recording, banks 2-5 Genome.
  */
 
 PRESETS =
@@ -75,9 +78,7 @@ TRIGGERS =
 
 }
 
-/* Expression pedal A must send absolute CC 106, values 0-127, on CUBASE_MIDI_CHANNEL.
- * Configure this assignment in UnO2 Control Center. Expression pedal B is unassigned.
- */
+/* Bank-specific absolute sweeps for pedal A (0-127, SlowRising). */
 SWEEPS =
 {
    master_volume
@@ -167,7 +168,7 @@ VAR $MOBIUS_CC_PREVIOUS_TRACK = 57
 VAR $MOBIUS_CC_NEXT_TRACK = 58
 VAR $MOBIUS_CC_GLOBALRESET = 59
 
-/* OBS momentary note triggers. Note 36 is shared with bank 1 FS1. */
+/* OBS effects and scene triggers. Note 36 is shared with bank 1 FS1. */
 VAR $OBS_NOTE_RECORD = 36
 VAR $OBS_NOTE_PAUSE_RECORD = 37
 VAR $OBS_NOTE_STREAM = 38
@@ -194,12 +195,12 @@ VAR $OBS_NOTE_SCENE_5 = 45
 
 
 /* -------------------- EXPRESSION SWEEPS -------------------- */
-/* Configure expression pedal A in UnO2 Control Center to send $EXP_A_CC
+/* Bank 1: configure expression pedal A in UnO2 Control Center to send $EXP_A_CC
  * as an absolute Control Change on CUBASE_MIDI_CHANNEL, from 0 to 127.
  */
 SWEEP master_volume = SendMidi CUBASE_MIDI_CHANNEL CtrlChange $EXP_A_CC 0-127 SlowRising
 
-/* Configure expression pedal A also to send to Element to control the master volume */
+/* Bank 3: Element master volume */
 SWEEP element_master_volume = SendMidi ELEMENT_MIDI_CHANNEL CtrlChange $ELEMENT_EXP_A_CC 0-127 SlowRising
 
 /* -------------------- STARTUP INIT -------------------- */

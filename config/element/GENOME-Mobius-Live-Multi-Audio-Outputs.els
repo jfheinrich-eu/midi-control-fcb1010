@@ -28,13 +28,13 @@
           </ports>
         </Node>
         <Node id="2" format="Internal" identifier="audio.output" type="plugin"
-              name="" relativeX="0.382183908045977" relativeY="0.9081081081081082"
+              name="" relativeX="0.3850574712643678" relativeY="0.9168026101141925"
               pluginIdentifierString="Internal--83a94619-0" uuid="5ab5d14e541240d29aee4c8aaabeb9be"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="354.0"
-              y="987.0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="357.0"
+              y="1103.0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="" oversamplingFactor="1"
-              enabled="1" inputGain="0.7678033453075671">
+              enabled="1" inputGain="1.0">
           <nodes/>
           <scripts/>
           <ui>
@@ -48,11 +48,11 @@
           </ports>
         </Node>
         <Node id="4" format="Internal" identifier="midi.output" type="plugin"
-              name="" relativeX="0.8793103448275862" relativeY="0.2225225225225225"
+              name="" relativeX="0.9233716475095786" relativeY="0.221551724137931"
               pluginIdentifierString="Internal--6306046e-0" uuid="61571dc2bd5649d08acef909c5dbd951"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="873.0"
-              y="226.0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="919.0"
+              y="236.0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="" oversamplingFactor="1"
               enabled="1">
           <nodes/>
@@ -4327,7 +4327,7 @@
               pluginIdentifierString="VST3-Mobius-3ec88577-c59c4df0" uuid="98d335dc43c442168be84658d251829c"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
               transpose="0" delayCompensation="0.0" tempo="120.0" x="440.0"
-              y="548.0" windowX="1834" windowY="386" windowVisible="0" mute="0"
+              y="548.0" windowX="1854" windowY="87" windowVisible="0" mute="0"
               state="191.VMjLgXK....O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9XCLt3hKt3hKt3hKt3hYRUUSTEETIckVwTjQisVTTgkdEYjKAQjYPQSPWgUdMcjKAQjct3hdA4hKt3hKt3hKtnTUv.UQAslXuk0UXoWUFE0YQcEV77RRC8Vav8lak4Fc9vyKVMEUy.Ea0cVZtMEcgQWY9.."
               program="0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
@@ -8686,10 +8686,10 @@
           </ports>
         </Node>
         <Node id="9" format="Internal" identifier="midi.input" type="plugin"
-              name="" relativeX="0.6618773946360154" relativeY="0.01891891891891892"
+              name="" relativeX="0.6580459770114943" relativeY="0.01712887438825449"
               pluginIdentifierString="Internal--6e34cabd-0" uuid="fe4c12cc24ac4e088b809da302ae87fb"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="646.0"
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="642.0"
               y="0.0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="" oversamplingFactor="1"
               enabled="1">
@@ -8711,7 +8711,7 @@
               tempo="120.0" x="273.0" y="695.0" windowX="260" windowY="646"
               windowVisible="0" state="918.VMjLgz3....O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9XCLz3hMu4BRlgDdhk1YVk0bEwFR03BZHoWUVElc3vVVxgSLiMmKsI1ZMcUV5kjPKojKBgDZLICVtUkUgcVVUkEdMckV0QCaHUiKngzcyHDSz4RZHImatfjYHIUXqE0UXoVQFM1YIglSlI2QHg1LVg0bUwFR03BZHQTUrk0YUcTX5kjPHgycnIjYtfFR5UkUgYGNrgTMtfGYlgDZXYGLrgTMtHES34xPHgycnIjYtfFRyUkQisVRsgTMtfGYlgDZgACLVkEdEYzX0kTaHUiKB0jbtfFRpUEagUGLVoEcEYzX0kTaHUiKB0jbtfFRskjLgASPWoEciwFR03BdVcmcBgzc1IDR2YmPHcmdEgDN2glPl4BZHkWUsgkZqw1Xu0zUZUGMrgTMtfGYlgjTgUWTVkEZtMDRnMSLgQWUrgjbtfFR1UDahoWSGQ0ZI0FTqUjQiglaCgzctHUYx4lKHYFRBI1YQczXqkTagglaCgjMu4BRl4hPHgFRVk0YQIiXn41PHE1atfjYtHDRl4BdjYFRng0ZEYzXn41PHcmcBgDZLYTXu0TLZglaCgDZDECVoUEagoWRBgDN2glPl4hPHYlKBgjMAgFRnUkUXoWRn4jYHMzRlgDdXI2ZwfUbIglSlgDZgUWRWE1Y2wFRlo2QKojKBgjYtHDRlI2QHgFRVk0YQ0FR03BdLImKngTZ2YkVoMGaHUiKngDc3vlXyUjQgglKRUlbt4BRl4hPHYlK3QlYHgFVqUjQiglaCgjd1IDRnwjQg8VSwnEZtMDRnMSLggGLVgkbIIDR37lKHYlKBgzXu4BRlo2QKojKBgDZLISXvPiQYglaCgjMAgFR4giUiQWTwP0ZQ0FR03BZHoVUrk0YUcTX5kjPKYFRnMVc2Y0XyUEaHUiKRwDctLDR3bGZBYlKngjc2YEVzjjUXk1brgTMtfGYlgjTgUWTVkEZtMDRnYVLgkWTsgjY50lP3DjKt3hKt3hKt3hKJUELPUTPqI1aYcEV5UkQQcVTWgkKDAkKBs1QhcVSxHlKDAkKC4BTG4hKt3hKt3hKt3FUUMTUDQEdqw1XmE0UYQTQFM1YAwyKIMzasA2atUlaz4COuX0TTMCTrU2Yo41TzEFck4C."
               program="0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
-              mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
+              mute="1" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
           <nodes/>
           <scripts/>
@@ -8877,7 +8877,7 @@
               uuid="f94fcd54778c48c3ab465cd8bd42d772" bypass="0" persistent="1"
               renderMode="single" keyStart="0" keyEnd="127" transpose="0" delayCompensation="0.0"
               tempo="120.0" x="368.0" y="638.0" windowX="527" windowY="608"
-              windowVisible="0" state="97.sEFcxkFd.Dv.tUWaR81cyAP.ED.B....tUWaC8Fa00layAP.ED.B....z81YmwVYjAP.rTPLv.CLv.CLv.SLv.CLv.CLw.CLv.CLv.CLw.CLv.CLvDCLv.CLv.CLvDC..."
+              windowVisible="0" state="113.sEFcxkFd.Dv.tUWaR81cyAP.ED.B....tUWaC8Fa00layAP.ED.B....z81YmwVYjAP.7TPLv.CLv.CLv.SLv.CLv.CLw.CLv.CLv.CLw.CLv.CLvDCLv.CLv.CLvDCLv.CLv.SLv.CLv.CLv.SL..."
               midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
@@ -8924,11 +8924,11 @@
           </ports>
         </Node>
         <Node id="18" format="Element" identifier="element.midiRouter" type="plugin"
-              name="MIDI Router" relativeX="0.6657088122605364" relativeY="0.08198198198198198"
+              name="MIDI Router" relativeX="0.6580459770114943" relativeY="0.08075040783034258"
               pluginIdentifierString="Element-MIDI Router-589013fc-3ff" uuid="fe3038cf22404496894712a85740a98c"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="650.0"
-              y="61.0" windowX="990" windowY="198" windowVisible="0" state="59.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.FTPLwDSL..."
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="642.0"
+              y="69.0" windowX="291" windowY="415" windowVisible="0" state="59.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.FTPLwDSL..."
               midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
@@ -8957,11 +8957,11 @@
           </ports>
         </Node>
         <Node id="20" format="Element" identifier="element.audioRouter" type="plugin"
-              name="Audio Router - Volume" relativeX="0.3946360153256705" relativeY="0.7378378378378379"
+              name="Audio Router - Volume" relativeX="0.4204980842911877" relativeY="0.7626427406199021"
               pluginIdentifierString="Element-Audio Router-fe6fa2cd-3ea" uuid="63f57669b2f341fcac48da6eae926e58"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="351.0"
-              y="789.0" windowX="1055" windowY="730" windowVisible="0" state="65.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.LTPLv.CLvDCLv.SL..."
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="354.0"
+              y="905.0" windowX="1308" windowY="919" windowVisible="0" state="105.sEFcxkFd.Dv.tUWaR81cyAP.ED.B....tUWaC8Fa00layAP.ED.B....z81YmwVYjAP.zTPLv.CLv.CLv.SLv.CLv.CLw.CLv.CLv.CLw.CLv.CLvDCLv.CLv.CLvDCLv.CLv.CLw..."
               midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
@@ -8979,25 +8979,41 @@
                   flow="input" hiddenOnBlock="0"/>
             <Port index="3" channel="3" type="audio" name="Input 4" symbol="audio_in_3"
                   flow="input" hiddenOnBlock="0"/>
-            <Port index="4" channel="0" type="audio" name="Output 1" symbol="audio_out_0"
+            <Port index="4" channel="4" type="audio" name="Input 5" symbol="audio_in_4"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="5" channel="5" type="audio" name="Input 6" symbol="audio_in_5"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="6" channel="6" type="audio" name="Input 7" symbol="audio_in_6"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="7" channel="7" type="audio" name="Input 8" symbol="audio_in_7"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="8" channel="0" type="audio" name="Output 1" symbol="audio_out_0"
                   flow="output" hiddenOnBlock="0"/>
-            <Port index="5" channel="1" type="audio" name="Output 2" symbol="audio_out_1"
+            <Port index="9" channel="1" type="audio" name="Output 2" symbol="audio_out_1"
                   flow="output" hiddenOnBlock="0"/>
-            <Port index="6" channel="2" type="audio" name="Output 3" symbol="audio_out_2"
+            <Port index="10" channel="2" type="audio" name="Output 3" symbol="audio_out_2"
                   flow="output" hiddenOnBlock="0"/>
-            <Port index="7" channel="3" type="audio" name="Output 4" symbol="audio_out_3"
+            <Port index="11" channel="3" type="audio" name="Output 4" symbol="audio_out_3"
                   flow="output" hiddenOnBlock="0"/>
-            <Port index="8" channel="0" type="midi" name="MIDI In" symbol="midi_in"
+            <Port index="12" channel="4" type="audio" name="Output 5" symbol="audio_out_4"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="13" channel="5" type="audio" name="Output 6" symbol="audio_out_5"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="14" channel="6" type="audio" name="Output 7" symbol="audio_out_6"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="15" channel="7" type="audio" name="Output 8" symbol="audio_out_7"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="16" channel="0" type="midi" name="MIDI In" symbol="midi_in"
                   flow="input" hiddenOnBlock="0"/>
           </ports>
         </Node>
         <Node id="23" format="VST3" identifier="C:\Program Files\Common Files\VST3\BC Gain 3 VST3(Stereo).vst3"
-              type="plugin" name="Master Volume (Reduce)" relativeX="0.3975095785440613"
-              relativeY="0.8297297297297297" pluginIdentifierString="VST3-Blue Cat's Gain 3 (Stereo)-f31e0caa-be253ddc"
+              type="plugin" name="Master Volume (Reduce)" relativeX="0.3994252873563218"
+              relativeY="0.8922413793103449" pluginIdentifierString="VST3-Blue Cat's Gain 3 (Stereo)-f31e0caa-be253ddc"
               uuid="e6273ecd9e504bf881b69490c3111302" bypass="0" persistent="1"
               renderMode="single" keyStart="0" keyEnd="127" transpose="0" delayCompensation="0.0"
-              tempo="120.0" x="350.0" y="891.0" windowX="994" windowY="563"
-              windowVisible="0" state="2488.VMjLg7ZB...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9DyM3DiK2ElKt3hc48zLvXTXlg0UYgWSWoUczX0SnQTZKYGRBgzZzDCV0EkUZQ2XV8DZTUTUFAiPNg1Mo8zMtrlXq0zUYoWPnM1ZIIiXugCaggCRB0DZtHjX3gSLY4TQVE1ZvjFRDUEaYcVUGEldIIDRoUUahgWUrEldAslXq0zUYoWVTokbUYDUmE0QZgCRBE0ZYYEVvbmQiQmKsI1ZMcUV5kjPHkVUsIFdUwVX5EzZhsVSWkkdYQkVxUEaTUGNFMFNHIDSn4hTSkTTTIURzXjXvD0QQsVVVgEL2YzX3fjTLglKRMURQQkTOU0QiYWUGMFQUwVVmU0QgoGLogzcHIDRMsFQQkTPqIVciwlXmASLP4VQrEVaUECTtUDagQWUFEFNHI0R2gjPHk1ZxfkbUw1Tqc1QiAURWkULAslXq0zUYo2ZpElPEwVXwASZHYGRBgzbqYTVugCUioWV5EFdAslX0MFahcFLw.kaEwVXsUkUQQWQrgkbUYTV3fjPLglKRE1aQYkVOU0QiYDNrIlPEwVXw0TUYIWUwfkdUoVXmkjQgsVTV8DZtjFR4X2TSkTTTI0P3vVX5kjLgI2cVkEdzHUXqE0UXYlcwDVZyYUVpASZHYGR3sTN1M0TIEEUR4TUFQldAslXq0zUYoWSUkkdQckVzMlQHk1YVgEczXUVxASZHYGRBgDcUcUXnUEahgCRBwDZtHUXuEkUZUDMVgEZ2YUVpASZHYGRBgjdqcjXqASZHMTSpgTcyLzSMsFQQkTPqI1ZYcDU3UULhsVTxP0ZQczXuQSLYYFSFo0YzvVXqcmUOglKogjYyX0XykjUYgGLogjcHIDRyslQY8VUpE1YIYTXqEkUOglKogjYPcEY1UkUOgFS5AEZ2f1S2nGURQzZpM0ZmczXBUDagEWSUkkdQckVzMlQHk1YVgEczXUVxASZHYGRBgDcUcUXnUEahgCRBwDZtHUXuEkUZUDMVgEZ2YUVpASZHYGRBgjdqcjXqASZHMTSpgTcyLzSMsFQQkTPqI1ZY0FTmQSLZMUUFMldqwVXsEDdX4VQrEFcUYTX3fjPLglKnEFLvvFVqkzUOglKogjY5YkVpslUQQWQrgkbUYTV3fjPLglKBMFMAcUV3fDdPMTR3sTN1MkVzEzUioWPUgEdEYUX4EDdXUWUsEldvjFR3gjPHYWPS8DZtjFRl4xULgCRRsTLyfGSz.0PNMCTo0DdDMjS54xTNYGQo0jLHMjSqAiTLoGR3sTN1MUX0EkUYIGMC8zb3XTVqcGaOcCSGM1YQcUVlg0UYgWSWoUczX0SnQUZHkicCI1YIcEVy0zQHYWS5EFLzXzX3fjTLgGRn8zMtbDSlMiUXMWUV8DZhwlX0U0QhEDMRkEcEwFVxUkQYglKnM1Y2Y0XqASZHYGR3sTN1MjX24BZgcFLVkENHgWV3giUiYWRpszZzXEVncmUYoVRBgTLEYTXvTkUOglKogTcyLzS1kzPHQWQVE1ZvjFRskjLgASPx.EcTwVXmkjQgsVTrgjYXcEVxU0UYgCRBwDZ2f1S23hLLY1LVg0bUY0SnIFahUWUGIFQzHUVzUDaXIWUFkEZtf1XmcmUisFLogjcHg2R4X2PhomKnE1YvXUV3fDdYgGNVMlcUo1RqQiUXg1cVkkZIIDRwTjQgASUV8DZtjFR0MyPOYWUCgDcEYUXqASZH0VRxDFLA0VTzQEagcVRFE1ZQwFRlg0UXIWUWkENHIDSncCZOciKs0jYyXEVyUkUOglXrIVcUcjXGQiTYQWQrgkbUYTVn4BZic1cVM1ZvjFR1gDdKkicCIlLtfVXmAiUYgCR3kEd3X0X1clZKsFMVgEZ2YUVpkjPHESQFEFLUY0Sn4RZHU2LC8jcmMDRzUjUgsFLogTaIISXvDzURQGUrE1YIYTXqEEaHYFVWgkbUcUV3fjPLg1Mn8zMtbkSlMiUXMWUV8DZ1YkVzMWLWgWUFE1YQckVwTEaHYFVWgkbUcUV3fjTLg1Mn8zMtbES14BZgcFLVkENHITXuQSLZUVRWkULUwlX4UEaHYFVWgkbUcUV3fjPLg1Mn8zMtbES24BZgcFLVkENHgVX0gSQg8FMwnEZtf1XmcmUisFLogzcHg2R4XWdKYWQrI1YvDiX4XWdKkWTWgkdUw1S2biTgUWTVkkbzLzS0oWLgoVUFEVN1kWTUsFQHESUrIVdqESXzASZHcGRBgDLMcUVDUEaYcVUGEldvjFR2gjPHk2bVoEcuASX0AiUOgFQogjYLYjVmQSLYsVTwP0azDCVqEzZhsVSWkkd2oWXmEkUYoFLogjcHg1S2vjLZ8FMFgTLUwlX4sVLgQGLogDdHg1S2vzQicVTWkkYXcUV30zUZUGMV8DZTkFR4X2PhcVRWg0bMcDR10jdgACMFMFNHgGSnMyPOYWPCgDcEYUXqASZHk2YwDlL3TTXuQSLZUVSwDFcQ0lX0cWLhglKnM1Y2Y0XqASZHYGR3sTN1MjX24BZgcFLVkENHIzXtUkUgsFM3ElcEECVuE0UjglKnM1Y2Y0XqASZHcmKCwDZ2f1S23RaLY1LVg0bUY0SnA0QZsFLVkEcLcjV0MlLWkWUFMldqwVXs0TaHYFVWgkbUcUV3fjPLg1Mn8zM2HjXmkzUXMWSs8zM5YUV5UjQHMWS5EFLzXzX3fDZLg1LC8zbAMDRzUjUgsFLogjdmYUVyUEaKUWPWgUZqYzXzPiTgsVTWgEZyLzSwTjQgASUFgTLUwlX4sVLgQGLogDLHg1S23xUXgWQVEVdAIjXCgiUiQWTW8DZDkFR4X2PhYmKnE1YvXUV3fjPgUWSwn0ZQwFRlg0UXIWUWkENHIDSncCZOcyMBI1YIcEVy0TaOcyMnM1Y2Y0XqQyPOUmdFwTN1MUX24BZgcFLVkENHIzXtUkUgsFM3Ila3DyXk0zUYoWTWoEciEiXzomUYoWQrgTN1k1XmcmUisVPnM1ZIIiXugCaggCRR0DZyLzS1UDahcFLwHlYtHCT0UUagoGLogzcHg1S23xQLY1LVg0bUY0SnYWLgk1bVkkZIIDRwTjQgASUV8DZtjFR0MyPOUmKWgEdEYUX4QyPOUGVWgkbUcUV4XWdKMWQo8zM2HUXqE0UXkic4sTdQcEV5UEaOcyM3IVbqwVX4XWdKcTUUIUN1k2RPkzUYkWUFMVNt3BOujzPu0Fbu4VYtQmO77hUSQ0LPwVcmklaSQWXzUlO.."
+              tempo="120.0" x="352.0" y="1005.0" windowX="1399" windowY="438"
+              windowVisible="0" state="2455.VMjLg3XB...O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOVMEUy.Ea0cVZtMEcgQWY9vSRC8Vav8lak4Fc9DyM0XiKXElKt3hc48zLvXTXlg0UYgWSWoUczX0SnQTZKYGRBgzZzDCV0EkUZQ2XV8DZTUTUFAiPNg1Mo8zMtrlXq0zUYoWPnM1ZIIiXugCaggCRB0DZtHjX3gSLY4TQVE1ZvjFRDUEaYcVUGEldIIDRoUUahgWUrEldAslXq0zUYoWVTokbUYDUmE0QZgCRBE0ZYYEVvbmQiQmKsI1ZMcUV5kjPHkVUsIFdUwVX5EzZhsVSWkkdYQkVxUEaTUGNFMFNHIDSn4hTSkTTTIURzXjXvD0QQsVVVgEL2YzX3fjTLglKRMURQQkTOU0QiYWUGMFQUwVVmU0QgoGLogzcHIDRMsFQQkTPqIVciwlXmASLP4VQrEVaUECTtUDagQWUFEFNHI0R2gjPHk1ZxfkbUw1Tqc1QiAURWkULAslXq0zUYo2ZpElPEwVXwASZHYGRBgzbqYTVugCUioWV5EFdAslX0MFahcFLw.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.."
               program="0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
@@ -14322,11 +14338,121 @@
           </ports>
         </Node>
         <Node id="29" format="Element" identifier="element.midiRouter" type="plugin"
-              name="MIDI Router" relativeX="0.8457854406130269" relativeY="0.6387387387387388"
+              name="MIDI Router" relativeX="0.7902298850574713" relativeY="0.2948275862068965"
               pluginIdentifierString="Element-MIDI Router-589013fc-3ff" uuid="def0c26b5c2940448ef20ef4399b0fa0"
               bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
-              transpose="0" delayCompensation="0.0" tempo="120.0" x="838.0"
-              y="679.0" windowX="435" windowY="495" windowVisible="0" state="56.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.CTPL..."
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="780.0"
+              y="312.0" windowX="435" windowY="495" windowVisible="0" state="59.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.FTPLwDSL..."
+              midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
+              mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
+              oversamplingFactor="1" enabled="1">
+          <nodes/>
+          <scripts/>
+          <ui>
+            <Block portAlignment="before"/>
+          </ui>
+          <ports>
+            <Port index="0" channel="0" type="midi" name="Input 1" symbol="midi_in_0"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="1" channel="1" type="midi" name="Input 2" symbol="midi_in_1"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="2" channel="2" type="midi" name="Input 3" symbol="midi_in_2"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="3" channel="3" type="midi" name="Input 4" symbol="midi_in_3"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="4" channel="0" type="midi" name="Output 1" symbol="midi_out_0"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="5" channel="1" type="midi" name="Output 2" symbol="midi_out_1"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="6" channel="2" type="midi" name="Output 3" symbol="midi_out_2"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="7" channel="3" type="midi" name="Output 4" symbol="midi_out_3"
+                  flow="output" hiddenOnBlock="0"/>
+          </ports>
+        </Node>
+        <Node id="33" format="Element" identifier="element.audioFilePlayer"
+              type="plugin" name="Audio File Player" relativeX="0.8007662835249042"
+              relativeY="0.4310344827586207" pluginIdentifierString="Element-Audio File Player-53a71901-3e8"
+              uuid="3cc589a008df401d918c2439e3271d58" bypass="0" persistent="1"
+              renderMode="single" keyStart="0" keyEnd="127" transpose="0" delayCompensation="0.0"
+              tempo="120.0" x="789.0" y="470.0" windowX="938" windowY="718"
+              windowVisible="0" state="204.yQWXzUF.AXPX0QVZuYTZrUF.ATTAbwUL4HiKwXCNt.iKwvkYxkFc54hagMGWBE1XqUGbbYjTIQkVb0TYjkVXb0Tcyk1XbYWZjU1avwVX4IVXislKlwVXiA.brEVdo41Y.DP.CLGagYWY.DP.Cv1auAG.ADf.skFYoMEcgIGcSQ2avMzatQWZtUWY.DP.CbWXzMFZDklb.DfLEvEWwjiLtDiM33BLtDCWlIWZzomKtE1bbITXisVcvwkQRkDUZwUSkQVZgwUS0MWZiA.."
+              programState="204.yQWXzUF.AXPX0QVZuYTZrUF.ATTAbwUL4HiKwXCNt.iKwvkYxkFc54hagMGWBE1XqUGbbYjTIQkVb0TYjkVXb0Tcyk1XbYWZjU1avwVX4IVXislKlwVXiA.brEVdo41Y.DP.CLGagYWY.DP.Cv1auAG.ADf.skFYoMEcgIGcSQ2avMzatQWZtUWY.DP.CbWXzMFZDklb.DfLEvEWwjiLtDiM33BLtDCWlIWZzomKtE1bbITXisVcvwkQRkDUZwUSkQVZgwUS0MWZiA.."
+              program="0" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
+              mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
+              oversamplingFactor="1" enabled="1">
+          <nodes/>
+          <scripts/>
+          <ui>
+            <Block hiddenPorts="control_0,control_1,control_2,control_3" portAlignment="before"/>
+          </ui>
+          <buses>
+            <inputs/>
+            <outputs>
+              <AudioChannelSet arrangement="L R"/>
+            </outputs>
+          </buses>
+          <ports>
+            <Port index="0" channel="0" type="audio" name="Main 1" symbol="audio_out_1"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="1" channel="1" type="audio" name="Main 2" symbol="audio_out_2"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="2" channel="0" type="control" name="Playing" symbol="control_0"
+                  flow="input" hiddenOnBlock="1"/>
+            <Port index="3" channel="1" type="control" name="Slave" symbol="control_1"
+                  flow="input" hiddenOnBlock="1"/>
+            <Port index="4" channel="2" type="control" name="Volume" symbol="control_2"
+                  flow="input" hiddenOnBlock="1"/>
+            <Port index="5" channel="3" type="control" name="Loop" symbol="control_3"
+                  flow="input" hiddenOnBlock="1"/>
+            <Port index="6" channel="0" type="midi" name="MIDI In" symbol="element_midi_input"
+                  flow="input" hiddenOnBlock="0"/>
+          </ports>
+        </Node>
+        <Node id="34" format="Element" identifier="element.volume.stereo" type="plugin"
+              name="Volume" relativeX="0.7959770114942529" relativeY="0.5004366812227075"
+              pluginIdentifierString="Element-Volume-b98d75da-0" uuid="cf8be81f848d49f799a14a6418355cdf"
+              bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="786.0"
+              y="543.0" windowX="368" windowY="109" windowVisible="0" state="84.VMjLgrD....O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOyQWXzUFH18Fa00VY8HRKwLiK1bCLv.CLvbiMxjyL4TiHu3C."
+              programState="84.VMjLgrD....O+fWarAhckI2bo8la8HRLt.iHfTlai8FYo41Y8HRUTYTK3HxO9.BOyQWXzUFH18Fa00VY8HRKwLiK1bCLv.CLvbiMxjyL4TiHu3C."
+              program="1" midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
+              mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
+              oversamplingFactor="1" enabled="1">
+          <nodes/>
+          <scripts/>
+          <ui>
+            <Block hiddenPorts="control_0" portAlignment="before"/>
+          </ui>
+          <buses>
+            <inputs>
+              <AudioChannelSet arrangement="L R"/>
+            </inputs>
+            <outputs>
+              <AudioChannelSet arrangement="L R"/>
+            </outputs>
+          </buses>
+          <ports>
+            <Port index="0" channel="0" type="audio" name="Main 1" symbol="audio_in_1"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="1" channel="1" type="audio" name="Main 2" symbol="audio_in_2"
+                  flow="input" hiddenOnBlock="0"/>
+            <Port index="2" channel="0" type="audio" name="Main 1" symbol="audio_out_1"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="3" channel="1" type="audio" name="Main 2" symbol="audio_out_2"
+                  flow="output" hiddenOnBlock="0"/>
+            <Port index="4" channel="0" type="control" name="Volume" symbol="control_0"
+                  flow="input" hiddenOnBlock="1"/>
+            <Port index="5" channel="0" type="midi" name="MIDI In" symbol="element_midi_input"
+                  flow="input" hiddenOnBlock="0"/>
+          </ports>
+        </Node>
+        <Node id="37" format="Element" identifier="element.midiRouter" type="plugin"
+              name="MIDI Router" relativeX="0.8342911877394636" relativeY="0.1468189233278956"
+              pluginIdentifierString="Element-MIDI Router-589013fc-3ff" uuid="25a038b8067e47a68fa074a9d51a5c9b"
+              bypass="0" persistent="1" renderMode="single" keyStart="0" keyEnd="127"
+              transpose="0" delayCompensation="0.0" tempo="120.0" x="826.0"
+              y="150.0" windowX="253" windowY="249" windowVisible="0" state="59.sEFcxkFd.Dv.tUWaR81cyAP.ED.A....tUWaC8Fa00layAP.ED.A....z81YmwVYjAP.FTPLwDSL..."
               midiProgram="0" globalMidiPrograms="0" midiProgramsEnabled="0"
               mute="0" muteInput="0" midiProgramsState="52.3o8Jnn7SunDysXFXfQFK.BaFXjY3rXkQF.BxKwbSkAFYhUFJtjDKAHKVX0.8XfA.h2YCaB"
               oversamplingFactor="1" enabled="1">
@@ -14358,7 +14484,7 @@
       <scripts/>
       <ui>
         <Block/>
-        <GraphEditorView width="1044" height="1029"/>
+        <GraphEditorView width="1921" height="797"/>
       </ui>
       <arcs>
         <Arc sourceNode="1" sourcePort="0" destNode="15" destPort="3"/>
@@ -14389,12 +14515,12 @@
         <Arc sourceNode="16" sourcePort="13" destNode="28" destPort="1"/>
         <Arc sourceNode="17" sourcePort="8" destNode="7" destPort="0"/>
         <Arc sourceNode="17" sourcePort="9" destNode="7" destPort="1"/>
-        <Arc sourceNode="18" sourcePort="7" destNode="4" destPort="0"/>
         <Arc sourceNode="18" sourcePort="4" destNode="5" destPort="2114"/>
         <Arc sourceNode="18" sourcePort="5" destNode="6" destPort="2093"/>
         <Arc sourceNode="18" sourcePort="6" destNode="29" destPort="0"/>
-        <Arc sourceNode="20" sourcePort="4" destNode="23" destPort="0"/>
-        <Arc sourceNode="20" sourcePort="5" destNode="23" destPort="1"/>
+        <Arc sourceNode="18" sourcePort="7" destNode="37" destPort="0"/>
+        <Arc sourceNode="20" sourcePort="8" destNode="23" destPort="0"/>
+        <Arc sourceNode="20" sourcePort="9" destNode="23" destPort="1"/>
         <Arc sourceNode="23" sourcePort="2" destNode="2" destPort="0"/>
         <Arc sourceNode="23" sourcePort="3" destNode="2" destPort="1"/>
         <Arc sourceNode="24" sourcePort="2" destNode="16" destPort="0"/>
@@ -14403,6 +14529,14 @@
         <Arc sourceNode="25" sourcePort="5" destNode="27" destPort="0"/>
         <Arc sourceNode="25" sourcePort="6" destNode="27" destPort="1"/>
         <Arc sourceNode="29" sourcePort="4" destNode="23" destPort="2103"/>
+        <Arc sourceNode="29" sourcePort="5" destNode="33" destPort="6"/>
+        <Arc sourceNode="29" sourcePort="6" destNode="34" destPort="5"/>
+        <Arc sourceNode="33" sourcePort="0" destNode="34" destPort="0"/>
+        <Arc sourceNode="33" sourcePort="1" destNode="34" destPort="1"/>
+        <Arc sourceNode="34" sourcePort="2" destNode="17" destPort="6"/>
+        <Arc sourceNode="34" sourcePort="3" destNode="17" destPort="7"/>
+        <Arc sourceNode="37" sourcePort="7" destNode="4" destPort="0"/>
+        <Arc sourceNode="37" sourcePort="4" destNode="10" destPort="2"/>
       </arcs>
       <ports>
         <Port index="0" channel="0" type="audio" name="Audio In 1" symbol="audio_in_1"
@@ -14422,5 +14556,5 @@
   </graphs>
   <controllers/>
   <maps/>
-  <ui content="139.3ocuM2sBBBCF..cFzqyHnk08ki9LoTvrMAuHv4OyEeq4fYu8QuDcdANy9mdEIZ0UrUkzN5QW0nJPhZVGGS2hGR85SWf6bgF2ubKoqLMXQyz.Xp6YfozZDdfKbSfrOgarEn.Y7WZVU8fzDxCSZ4h7AbLa47mLZ2lhcz2jea4Nzpb9Q07+Xj7EVCfScB"/>
+  <ui content="137.3ocuMGkBBCBF..1Ez0QHJrduTRaT6gxzfdP1bLsU+hSR61GcI56B7MkLIKpZ1QnyR6bIHJc1Lp59bBAuD1HR9cG3WXJOrtbh1eVjCY9yHHU5AlpmB9QNSoDxaunbimyL5.y3WwFG.46l7Cutnux2VW1+oF2unkfyneaMQHXiImc5eLh9B.qaNME"/>
 </Session>

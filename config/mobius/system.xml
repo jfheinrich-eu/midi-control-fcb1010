@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SystemConfig>
+  <ValueSet/>
+  <SymbolOptions/>
+  <BindingSets>
+    <BindingSet name="Base">
+      <Binding symbol="Record" trigger="control" value="50" channel="14"/>
+      <Binding symbol="Overdub" trigger="control" value="51" channel="14"/>
+      <Binding symbol="Multiply" trigger="control" value="52" channel="14"/>
+      <Binding symbol="Mute" trigger="control" value="53" channel="14"/>
+      <Binding symbol="Undo" trigger="control" value="54" channel="14"/>
+      <Binding symbol="Reverse" trigger="control" value="55" channel="14"/>
+      <Binding symbol="Halfspeed" trigger="control" value="56" channel="14"/>
+      <Binding symbol="PrevTrack" trigger="control" value="57" channel="14"/>
+      <Binding symbol="NextTrack" trigger="control" value="58" channel="14"/>
+      <Binding symbol="Reset" trigger="control" value="59" channel="14"/>
+    </BindingSet>
+  </BindingSets>
+  <GroupDefinitions>
+    <GroupDefinition name="A"/>
+    <GroupDefinition name="B"/>
+  </GroupDefinitions>
+  <SampleConfig>
+    <Sample file="$INSTALL/test/samples/gcloop.wav" button="true"/>
+  </SampleConfig>
+  <Buses/>
+</SystemConfig>

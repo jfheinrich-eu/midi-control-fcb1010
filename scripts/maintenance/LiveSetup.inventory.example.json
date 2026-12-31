@@ -1,0 +1,6 @@
+{
+  "components": [
+    { "id": "Mobius", "path": "C:\\Users\\YOUR_USER\\AppData\\Local\\Circular Labs\\Mobius" },
+    { "id": "ElementSessions", "path": "C:\\REPLACE_WITH_VERIFIED_SESSION_DIRECTORY" }
+  ]
+}

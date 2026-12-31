@@ -172,6 +172,10 @@ MIDI channel 12 in Cubase. If Cubase is reloaded while the pedal is running,
 change banks and back to re-announce the bank. Release Record or Play before
 changing banks until the held-switch behavior has been verified on your device.
 
+## Kushview Element (Bank 5)
+
+See [Element MIDI setup](docs/ELEMENT.md) for Legacy Controllers, the Bank 5 mapping and test results. Bank 3 uses pedal A for Element master volume.
+
 ## GENOME Standalone scenes (Bank 2)
 
 The controller starts on Bank 1. Use Bank Up to reach Bank 2. Both expression pedals are inactive there. Bank Down returns to Bank 1 and restores pedal A to output volume (CC106 on channel 10). Pedal B stays unassigned.
